@@ -13,8 +13,8 @@ namespace System.Windows.Forms
         {
             InitializeComponent();
 
-            this.RenderMode = ToolStripRenderMode.Professional;
-            this.Renderer = new ToolStripProfessionalRenderer(new CustomMenuStripColorTable());
+            RenderMode = ToolStripRenderMode.Professional;
+            Renderer = new ToolStripProfessionalRenderer(new CustomMenuStripColorTable());
         }
         #endregion
 
@@ -30,7 +30,7 @@ namespace System.Windows.Forms
             set
             {
                 Properties.Settings.Default.MenuStripForeColor = value;
-                this.ForeColor = value;
+                ForeColor = value;
             }
         }
 

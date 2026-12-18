@@ -36,9 +36,9 @@ namespace Cyotek.Windows.Forms
 
         public ColorPickerDialog()
         {
-            this.InitializeComponent();
-            this.ShowAlphaChannel = true;
-            this.Font = SystemFonts.DialogFont;
+            InitializeComponent();
+            ShowAlphaChannel = true;
+            Font = SystemFonts.DialogFont;
         }
 
         #endregion
@@ -48,8 +48,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler PreviewColorChanged
         {
-            add { this.Events.AddHandler(_eventPreviewColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventPreviewColorChanged, value); }
+            add { Events.AddHandler(_eventPreviewColorChanged, value); }
+            remove { Events.RemoveHandler(_eventPreviewColorChanged, value); }
         }
 
         #endregion
@@ -101,9 +101,9 @@ namespace Cyotek.Windows.Forms
         {
             base.OnLoad(e);
 
-            colorEditor.ShowAlphaChannel = this.ShowAlphaChannel;
+            colorEditor.ShowAlphaChannel = ShowAlphaChannel;
 
-            if (!this.ShowAlphaChannel)
+            if (!ShowAlphaChannel)
             {
                 for (int i = 0; i < colorGrid.Colors.Count; i++)
                 {
@@ -126,22 +126,22 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventPreviewColorChanged];
+            handler = (EventHandler)Events[_eventPreviewColorChanged];
 
             handler?.Invoke(this, e);
         }
 
         private void cancelButton_Click(object sender, EventArgs e)
         {
-            this.DialogResult = DialogResult.Cancel;
-            this.Close();
+            DialogResult = DialogResult.Cancel;
+            Close();
         }
 
         private void colorEditorManager_ColorChanged(object sender, EventArgs e)
         {
             previewPanel.Invalidate();
 
-            this.OnPreviewColorChanged(e);
+            OnPreviewColorChanged(e);
         }
 
         private void colorGrid_EditingColor(object sender, EditColorCancelEventArgs e)
@@ -223,8 +223,8 @@ namespace Cyotek.Windows.Forms
 
         private void okButton_Click(object sender, EventArgs e)
         {
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            DialogResult = DialogResult.OK;
+            Close();
         }
 
         private void previewPanel_Paint(object sender, PaintEventArgs e)
@@ -233,11 +233,11 @@ namespace Cyotek.Windows.Forms
 
             region = previewPanel.ClientRectangle;
 
-            if (this.Color.A != 255)
+            if (Color.A != 255)
             {
                 if (_textureBrush == null)
                 {
-                    using (Bitmap background = new Bitmap(this.GetType().Assembly.GetManifestResourceStream(string.Concat(this.GetType().Namespace, ".Resources.cellbackground.png"))))
+                    using (Bitmap background = new Bitmap(GetType().Assembly.GetManifestResourceStream(string.Concat(GetType().Namespace, ".Resources.cellbackground.png"))))
                     {
                         _textureBrush = new TextureBrush(background, WrapMode.Tile);
                     }
@@ -246,7 +246,7 @@ namespace Cyotek.Windows.Forms
                 e.Graphics.FillRectangle(_textureBrush, region);
             }
 
-            using (Brush brush = new SolidBrush(this.Color))
+            using (Brush brush = new SolidBrush(Color))
             {
                 e.Graphics.FillRectangle(brush, region);
             }

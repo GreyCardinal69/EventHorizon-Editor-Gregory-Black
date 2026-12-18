@@ -556,7 +556,7 @@ namespace GameDatabase
             else
             {
                 Dock = DockStyle.None;
-                Width = this.Height = (_layout.Size * sizes[id]) + (BorderSize * 2) + 1;
+                Width = Height = (_layout.Size * sizes[id]) + (BorderSize * 2) + 1;
                 if (Width < Parent.Width)
                 {
                     Width = Parent.Width;
@@ -584,8 +584,8 @@ namespace GameDatabase
 
         private void xToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            this.Dock = DockStyle.None;
-            this.Width = this.Height = (_layout.Size * 20) + (BorderSize * 2) + 1;
+            Dock = DockStyle.None;
+            Width = Height = (_layout.Size * 20) + (BorderSize * 2) + 1;
             ResizeCanvas(2);
         }
 

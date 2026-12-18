@@ -1,8 +1,8 @@
-﻿using System;
+﻿using Ionic.Zlib;
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Collections.Generic;
-using Ionic.Zlib;
 
 namespace GameDatabase
 {
@@ -31,11 +31,11 @@ namespace GameDatabase
 
             try
             {
-                var id = new DirectoryInfo(path).GetFiles(SignatureFileName).FirstOrDefault();
+                FileInfo id = new DirectoryInfo(path).GetFiles(SignatureFileName).FirstOrDefault();
                 if (id == null)
                     return false;
 
-                var data = File.ReadAllLines(id.FullName);
+                string[] data = File.ReadAllLines(id.FullName);
                 if (data.Length < 2)
                     return false;
 
@@ -80,56 +80,56 @@ namespace GameDatabase
 
         private IEnumerable<byte> SerializeData()
         {
-            foreach (var value in Serialize(_version))
+            foreach (byte value in Serialize(_version))
                 yield return value;
-            foreach (var value in Serialize(_name))
+            foreach (byte value in Serialize(_name))
                 yield return value;
-            foreach (var value in Serialize(_id))
+            foreach (byte value in Serialize(_id))
                 yield return value;
-            foreach (var value in Serialize(_versionMajor))
+            foreach (byte value in Serialize(_versionMajor))
                 yield return value;
-            foreach (var value in Serialize(_versionMinor))
+            foreach (byte value in Serialize(_versionMinor))
                 yield return value;
 
-            foreach (var file in new DirectoryInfo(_datapath).EnumerateFiles("*", SearchOption.AllDirectories))
+            foreach (FileInfo file in new DirectoryInfo(_datapath).EnumerateFiles("*", SearchOption.AllDirectories))
             {
-                var ext = file.Extension.ToLower();
+                string ext = file.Extension.ToLower();
                 if (ext == ".json")
                 {
                     yield return (byte)FileType.Data;
-                    foreach (var value in SerializeTextFile(file.FullName))
+                    foreach (byte value in SerializeTextFile(file.FullName))
                         yield return value;
                 }
                 else if (ext == ".png" || ext == ".jpg" || ext == ".jpeg")
                 {
                     yield return (byte)FileType.Image;
-                    foreach (var value in Serialize(file.Name))
+                    foreach (byte value in Serialize(file.Name))
                         yield return value;
-                    foreach (var value in SerializeBinaryFile(file.FullName))
+                    foreach (byte value in SerializeBinaryFile(file.FullName))
                         yield return value;
                 }
                 else if (ext == ".wav")
                 {
                     yield return (byte)FileType.WaveAudio;
-                    foreach (var value in Serialize(Path.GetFileNameWithoutExtension(file.Name)))
+                    foreach (byte value in Serialize(Path.GetFileNameWithoutExtension(file.Name)))
                         yield return value;
-                    foreach (var value in SerializeBinaryFile(file.FullName))
+                    foreach (byte value in SerializeBinaryFile(file.FullName))
                         yield return value;
                 }
                 else if (ext == ".ogg")
                 {
                     yield return (byte)FileType.OggAudio;
-                    foreach (var value in Serialize(Path.GetFileNameWithoutExtension(file.Name)))
+                    foreach (byte value in Serialize(Path.GetFileNameWithoutExtension(file.Name)))
                         yield return value;
-                    foreach (var value in SerializeBinaryFile(file.FullName))
+                    foreach (byte value in SerializeBinaryFile(file.FullName))
                         yield return value;
                 }
                 else if (ext == ".xml")
                 {
                     yield return (byte)FileType.Localization;
-                    foreach (var value in Serialize(Path.GetFileNameWithoutExtension(file.Name)))
+                    foreach (byte value in Serialize(Path.GetFileNameWithoutExtension(file.Name)))
                         yield return value;
-                    foreach (var value in SerializeTextFile(file.FullName))
+                    foreach (byte value in SerializeTextFile(file.FullName))
                         yield return value;
                 }
                 else
@@ -143,22 +143,22 @@ namespace GameDatabase
 
         private IEnumerable<byte> SerializeBinaryFile(string name)
         {
-            var fileData = File.ReadAllBytes(name);
-            foreach (var value in BitConverter.GetBytes(fileData.Length))
+            byte[] fileData = File.ReadAllBytes(name);
+            foreach (byte value in BitConverter.GetBytes(fileData.Length))
                 yield return value;
-            foreach (var value in fileData)
+            foreach (byte value in fileData)
                 yield return value;
         }
 
         private IEnumerable<byte> SerializeTextFile(string name)
         {
-            var fileData = File.ReadAllText(name);
+            string fileData = File.ReadAllText(name);
             return Serialize(fileData);
         }
 
         private static IEnumerable<byte> Serialize(int data)
         {
-            yield return (byte)(data);
+            yield return (byte)data;
             yield return (byte)(data >> 8);
             yield return (byte)(data >> 16);
             yield return (byte)(data >> 24);
@@ -168,16 +168,16 @@ namespace GameDatabase
         {
             if (string.IsNullOrEmpty(data))
             {
-                foreach (var value in BitConverter.GetBytes(0))
+                foreach (byte value in BitConverter.GetBytes(0))
                     yield return value;
                 yield break;
             }
 
-            var bytes = System.Text.Encoding.UTF8.GetBytes(data);
+            byte[] bytes = System.Text.Encoding.UTF8.GetBytes(data);
 
-            foreach (var value in BitConverter.GetBytes(bytes.Length))
+            foreach (byte value in BitConverter.GetBytes(bytes.Length))
                 yield return value;
-            foreach (var value in System.Text.Encoding.UTF8.GetBytes(data))
+            foreach (byte value in System.Text.Encoding.UTF8.GetBytes(data))
                 yield return value;
         }
 

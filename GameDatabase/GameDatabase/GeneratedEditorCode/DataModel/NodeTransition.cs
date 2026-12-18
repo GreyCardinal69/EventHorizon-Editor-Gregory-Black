@@ -26,7 +26,7 @@ namespace EditorDatabase.DataModel
 
         public NodeTransition(NodeTransitionSerializable serializable, Database database)
         {
-            this.TargetNode = new NumericValue<int>(serializable.TargetNode, 1, 999999);
+            TargetNode = new NumericValue<int>(serializable.TargetNode, 1, 999999);
             Requirement.Value = DataModel.Requirement.Create(serializable.Requirement, database);
             Weight = new NumericValue<float>(serializable.Weight, 0f, 1000f);
             OnDataDeserialized(serializable, database);

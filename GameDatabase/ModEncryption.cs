@@ -1,11 +1,11 @@
-using System;
-using System.IO;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Encodings;
 using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Modes;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Security;
+using System;
+using System.IO;
 
 namespace GameDatabase
 {
@@ -22,8 +22,8 @@ namespace GameDatabase
             if (plainText == null)
                 throw new ArgumentNullException(nameof(plainText));
 
-            var aesKey = new byte[32];
-            var nonce = new byte[NonceSize];
+            byte[] aesKey = new byte[32];
+            byte[] nonce = new byte[NonceSize];
             byte[] wrappedKey = null;
             byte[] associatedData = null;
             byte[] cipherOutput = null;
@@ -31,13 +31,13 @@ namespace GameDatabase
 
             try
             {
-                var random = new SecureRandom();
+                SecureRandom random = new SecureRandom();
                 random.NextBytes(aesKey);
                 random.NextBytes(nonce);
 
                 publicKeyData = Convert.FromBase64String(ModPublicKey.SubjectPublicKeyInfoBase64);
-                var publicKey = PublicKeyFactory.CreateKey(publicKeyData);
-                var rsa = new OaepEncoding(
+                Org.BouncyCastle.Crypto.AsymmetricKeyParameter publicKey = PublicKeyFactory.CreateKey(publicKeyData);
+                OaepEncoding rsa = new OaepEncoding(
                     new RsaBlindedEngine(),
                     new Sha256Digest(),
                     new Sha256Digest(),
@@ -48,7 +48,7 @@ namespace GameDatabase
                     throw new InvalidDataException("Unexpected wrapped mod key length.");
 
                 associatedData = CreateAssociatedData(wrappedKey, nonce);
-                var gcm = new GcmBlockCipher(new AesEngine());
+                GcmBlockCipher gcm = new GcmBlockCipher(new AesEngine());
                 gcm.Init(true, new AeadParameters(
                     new KeyParameter(aesKey),
                     AuthenticationTagSize * 8,
@@ -56,14 +56,14 @@ namespace GameDatabase
                     associatedData));
 
                 cipherOutput = new byte[gcm.GetOutputSize(plainText.Length)];
-                var outputLength = gcm.ProcessBytes(plainText, 0, plainText.Length, cipherOutput, 0);
+                int outputLength = gcm.ProcessBytes(plainText, 0, plainText.Length, cipherOutput, 0);
                 outputLength += gcm.DoFinal(cipherOutput, outputLength);
                 if (outputLength != plainText.Length + AuthenticationTagSize)
                     throw new InvalidDataException("Unexpected encrypted mod length.");
 
-                var encryptedFile = new byte[
+                byte[] encryptedFile = new byte[
                     sizeof(uint) + sizeof(int) + WrappedKeySize + NonceSize + AuthenticationTagSize + plainText.Length];
-                var offset = 0;
+                int offset = 0;
                 WriteUInt32(encryptedFile, ref offset, Header);
                 WriteInt32(encryptedFile, ref offset, FormatVersion);
                 Copy(wrappedKey, encryptedFile, ref offset);
@@ -86,8 +86,8 @@ namespace GameDatabase
 
         private static byte[] CreateAssociatedData(byte[] wrappedKey, byte[] nonce)
         {
-            var data = new byte[sizeof(uint) + sizeof(int) + wrappedKey.Length + nonce.Length];
-            var offset = 0;
+            byte[] data = new byte[sizeof(uint) + sizeof(int) + wrappedKey.Length + nonce.Length];
+            int offset = 0;
             WriteUInt32(data, ref offset, Header);
             WriteInt32(data, ref offset, FormatVersion);
             Copy(wrappedKey, data, ref offset);

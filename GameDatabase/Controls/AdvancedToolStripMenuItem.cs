@@ -30,7 +30,7 @@ namespace GameDatabase.Controls
                            e.ClipRectangle.Width - 1, e.ClipRectangle.Height - 1);
             }
 
-            if (this.Selected)
+            if (Selected)
             {
                 e.Graphics.FillRectangle(_fontOrange, e.ClipRectangle);
 
@@ -40,7 +40,7 @@ namespace GameDatabase.Controls
 
                 StringFormat sf = new StringFormat();
                 sf.LineAlignment = StringAlignment.Center;
-                e.Graphics.DrawString(this.Text, this.Font, _blackBrush, rect, sf);
+                e.Graphics.DrawString(Text, Font, _blackBrush, rect, sf);
             }
         }
     }

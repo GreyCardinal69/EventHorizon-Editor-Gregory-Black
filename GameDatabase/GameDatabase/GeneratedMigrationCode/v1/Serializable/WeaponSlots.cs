@@ -10,7 +10,7 @@ namespace DatabaseMigration.v1.Serializable
 
         public WeaponSlotsSerializable()
         {
-            this.ItemType = ItemType.WeaponSlots;
+            ItemType = ItemType.WeaponSlots;
             base.FileName = "WeaponSlots.json";
         }
 

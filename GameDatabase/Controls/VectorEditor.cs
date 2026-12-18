@@ -55,7 +55,7 @@ namespace GameDatabase.Controls
         public VectorEditor()
         {
             InitializeComponent();
-            this.tableLayoutPanel1.SetDoubleBuffered(true);
+            tableLayoutPanel1.SetDoubleBuffered(true);
             this.SetDoubleBuffered(true);
         }
 

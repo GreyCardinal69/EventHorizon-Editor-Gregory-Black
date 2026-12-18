@@ -59,7 +59,7 @@ namespace GameDatabase
             else
                 throw new ArgumentException();
 
-            layoutSize.Value = this.oldLayoutSize = layout.Size;
+            layoutSize.Value = oldLayoutSize = layout.Size;
             layoutEditor1.Layout = layout.Data;
 
             _ignoreEvents = false;
@@ -210,11 +210,11 @@ namespace GameDatabase
         {
             if (_ignoreEvents) return;
 
-            if (!ShipEditorDialog.warned && this.oldLayoutSize > 32)
+            if (!ShipEditorDialog.warned && oldLayoutSize > 32)
             {
                 ShipEditorDialog.warned = true;
             }
-            if (!ShipEditorDialog.warned && this.layoutSize.Value > 32)
+            if (!ShipEditorDialog.warned && layoutSize.Value > 32)
             {
                 ShipEditorDialog.warned = true;
                 MessageBox.Show("Large grid sizes can cause low performance.", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);

@@ -30,7 +30,7 @@ namespace EditorDatabase.DataModel
             }
             catch (DatabaseException e)
             {
-                throw new DatabaseException(this.GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
+                throw new DatabaseException(GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
             }
             OnDataDeserialized(serializable, database);
         }

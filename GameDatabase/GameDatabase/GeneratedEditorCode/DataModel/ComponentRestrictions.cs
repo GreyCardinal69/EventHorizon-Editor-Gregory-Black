@@ -31,7 +31,7 @@ namespace EditorDatabase.DataModel
             ShipSizes = serializable.ShipSizes?.Select(item => new ValueWrapper<SizeClass> { Value = item }).ToArray();
             NotForOrganicShips = serializable.NotForOrganicShips;
             NotForMechanicShips = serializable.NotForMechanicShips;
-            this.ComponentGroupTag = database.GetComponentGroupTagId(serializable.ComponentGroupTag);
+            ComponentGroupTag = database.GetComponentGroupTagId(serializable.ComponentGroupTag);
             MaxComponentAmount = new NumericValue<int>(serializable.MaxComponentAmount, 0, 2147483647);
             OnDataDeserialized(serializable, database);
         }
@@ -45,7 +45,7 @@ namespace EditorDatabase.DataModel
                 serializable.ShipSizes = ShipSizes.Select(item => item.Value).ToArray();
             serializable.NotForOrganicShips = NotForOrganicShips;
             serializable.NotForMechanicShips = NotForMechanicShips;
-            serializable.ComponentGroupTag = this.ComponentGroupTag.Value;
+            serializable.ComponentGroupTag = ComponentGroupTag.Value;
             serializable.MaxComponentAmount = MaxComponentAmount.Value;
             OnDataSerialized(ref serializable);
             return serializable;

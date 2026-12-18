@@ -124,7 +124,7 @@ namespace Cyotek.Windows.Forms
 
         public ColorGrid()
         {
-            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.Selectable | ControlStyles.StandardClick | ControlStyles.StandardDoubleClick | ControlStyles.SupportsTransparentBackColor, true);
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.Selectable | ControlStyles.StandardClick | ControlStyles.StandardDoubleClick | ControlStyles.SupportsTransparentBackColor, true);
             _previousHotIndex = InvalidIndex;
             _previousColorIndex = InvalidIndex;
             _hotIndex = InvalidIndex;
@@ -137,19 +137,19 @@ namespace Cyotek.Windows.Forms
             _spacing = new Size(3, 3);
             _columns = 16;
             base.AutoSize = true;
-            this.Padding = new Padding(5);
+            Padding = new Padding(5);
             _autoAddColors = true;
             _cellBorderColor = SystemColors.ButtonShadow;
             _showToolTips = true;
             _toolTip = new ToolTip();
-            this.SeparatorHeight = 8;
+            SeparatorHeight = 8;
             _editMode = ColorEditingMode.CustomOnly;
             _color = Color.Black;
             _cellBorderStyle = ColorCellBorderStyle.FixedSingle;
             _selectedCellStyle = ColorGridSelectedCellStyle.Zoomed;
             _palette = ColorPalette.Named;
 
-            this.RefreshColors();
+            RefreshColors();
         }
 
         #endregion
@@ -159,29 +159,29 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler AutoAddColorsChanged
         {
-            add { this.Events.AddHandler(_eventAutoAddColorsChanged, value); }
-            remove { this.Events.RemoveHandler(_eventAutoAddColorsChanged, value); }
+            add { Events.AddHandler(_eventAutoAddColorsChanged, value); }
+            remove { Events.RemoveHandler(_eventAutoAddColorsChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler AutoFitChanged
         {
-            add { this.Events.AddHandler(_eventAutoFitChanged, value); }
-            remove { this.Events.RemoveHandler(_eventAutoFitChanged, value); }
+            add { Events.AddHandler(_eventAutoFitChanged, value); }
+            remove { Events.RemoveHandler(_eventAutoFitChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler CellBorderColorChanged
         {
-            add { this.Events.AddHandler(_eventCellBorderColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventCellBorderColorChanged, value); }
+            add { Events.AddHandler(_eventCellBorderColorChanged, value); }
+            remove { Events.RemoveHandler(_eventCellBorderColorChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler CellBorderStyleChanged
         {
-            add { this.Events.AddHandler(_eventCellBorderStyleChanged, value); }
-            remove { this.Events.RemoveHandler(_eventCellBorderStyleChanged, value); }
+            add { Events.AddHandler(_eventCellBorderStyleChanged, value); }
+            remove { Events.RemoveHandler(_eventCellBorderStyleChanged, value); }
         }
 
         /// <summary>
@@ -190,99 +190,99 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler CellContextMenuStripChanged
         {
-            add { this.Events.AddHandler(_eventCellContextMenuStripChanged, value); }
-            remove { this.Events.RemoveHandler(_eventCellContextMenuStripChanged, value); }
+            add { Events.AddHandler(_eventCellContextMenuStripChanged, value); }
+            remove { Events.RemoveHandler(_eventCellContextMenuStripChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler CellSizeChanged
         {
-            add { this.Events.AddHandler(_eventCellSizeChanged, value); }
-            remove { this.Events.RemoveHandler(_eventCellSizeChanged, value); }
+            add { Events.AddHandler(_eventCellSizeChanged, value); }
+            remove { Events.RemoveHandler(_eventCellSizeChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ColorIndexChanged
         {
-            add { this.Events.AddHandler(_eventColorIndexChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorIndexChanged, value); }
+            add { Events.AddHandler(_eventColorIndexChanged, value); }
+            remove { Events.RemoveHandler(_eventColorIndexChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ColorsChanged
         {
-            add { this.Events.AddHandler(_eventColorsChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorsChanged, value); }
+            add { Events.AddHandler(_eventColorsChanged, value); }
+            remove { Events.RemoveHandler(_eventColorsChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ColumnsChanged
         {
-            add { this.Events.AddHandler(_eventColumnsChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColumnsChanged, value); }
+            add { Events.AddHandler(_eventColumnsChanged, value); }
+            remove { Events.RemoveHandler(_eventColumnsChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler CustomColorsChanged
         {
-            add { this.Events.AddHandler(_eventCustomColorsChanged, value); }
-            remove { this.Events.RemoveHandler(_eventCustomColorsChanged, value); }
+            add { Events.AddHandler(_eventCustomColorsChanged, value); }
+            remove { Events.RemoveHandler(_eventCustomColorsChanged, value); }
         }
 
         [Category("Action")]
         public event EventHandler<EditColorCancelEventArgs> EditingColor
         {
-            add { this.Events.AddHandler(_eventEditingColor, value); }
-            remove { this.Events.RemoveHandler(_eventEditingColor, value); }
+            add { Events.AddHandler(_eventEditingColor, value); }
+            remove { Events.RemoveHandler(_eventEditingColor, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler EditModeChanged
         {
-            add { this.Events.AddHandler(_eventEditModeChanged, value); }
-            remove { this.Events.RemoveHandler(_eventEditModeChanged, value); }
+            add { Events.AddHandler(_eventEditModeChanged, value); }
+            remove { Events.RemoveHandler(_eventEditModeChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler HotIndexChanged
         {
-            add { this.Events.AddHandler(_eventHotIndexChanged, value); }
-            remove { this.Events.RemoveHandler(_eventHotIndexChanged, value); }
+            add { Events.AddHandler(_eventHotIndexChanged, value); }
+            remove { Events.RemoveHandler(_eventHotIndexChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler PaletteChanged
         {
-            add { this.Events.AddHandler(_eventPaletteChanged, value); }
-            remove { this.Events.RemoveHandler(_eventPaletteChanged, value); }
+            add { Events.AddHandler(_eventPaletteChanged, value); }
+            remove { Events.RemoveHandler(_eventPaletteChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler SelectedCellStyleChanged
         {
-            add { this.Events.AddHandler(_eventSelectedCellStyleChanged, value); }
-            remove { this.Events.RemoveHandler(_eventSelectedCellStyleChanged, value); }
+            add { Events.AddHandler(_eventSelectedCellStyleChanged, value); }
+            remove { Events.RemoveHandler(_eventSelectedCellStyleChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ShowCustomColorsChanged
         {
-            add { this.Events.AddHandler(_eventShowCustomColorsChanged, value); }
-            remove { this.Events.RemoveHandler(_eventShowCustomColorsChanged, value); }
+            add { Events.AddHandler(_eventShowCustomColorsChanged, value); }
+            remove { Events.RemoveHandler(_eventShowCustomColorsChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ShowToolTipsChanged
         {
-            add { this.Events.AddHandler(_eventShowToolTipsChanged, value); }
-            remove { this.Events.RemoveHandler(_eventShowToolTipsChanged, value); }
+            add { Events.AddHandler(_eventShowToolTipsChanged, value); }
+            remove { Events.RemoveHandler(_eventShowToolTipsChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler SpacingChanged
         {
-            add { this.Events.AddHandler(_eventSpacingChanged, value); }
-            remove { this.Events.RemoveHandler(_eventSpacingChanged, value); }
+            add { Events.AddHandler(_eventSpacingChanged, value); }
+            remove { Events.RemoveHandler(_eventSpacingChanged, value); }
         }
 
         #endregion
@@ -300,11 +300,11 @@ namespace Cyotek.Windows.Forms
             get { return _autoAddColors; }
             set
             {
-                if (this.AutoAddColors != value)
+                if (AutoAddColors != value)
                 {
                     _autoAddColors = value;
 
-                    this.OnAutoAddColorsChanged(EventArgs.Empty);
+                    OnAutoAddColorsChanged(EventArgs.Empty);
                 }
             }
         }
@@ -316,11 +316,11 @@ namespace Cyotek.Windows.Forms
             get { return _autoFit; }
             set
             {
-                if (this.AutoFit != value)
+                if (AutoFit != value)
                 {
                     _autoFit = value;
 
-                    this.OnAutoFitChanged(EventArgs.Empty);
+                    OnAutoFitChanged(EventArgs.Empty);
                 }
             }
         }
@@ -341,11 +341,11 @@ namespace Cyotek.Windows.Forms
             get { return _cellBorderColor; }
             set
             {
-                if (this.CellBorderColor != value)
+                if (CellBorderColor != value)
                 {
                     _cellBorderColor = value;
 
-                    this.OnCellBorderColorChanged(EventArgs.Empty);
+                    OnCellBorderColorChanged(EventArgs.Empty);
                 }
             }
         }
@@ -357,11 +357,11 @@ namespace Cyotek.Windows.Forms
             get { return _cellBorderStyle; }
             set
             {
-                if (this.CellBorderStyle != value)
+                if (CellBorderStyle != value)
                 {
                     _cellBorderStyle = value;
 
-                    this.OnCellBorderStyleChanged(EventArgs.Empty);
+                    OnCellBorderStyleChanged(EventArgs.Empty);
                 }
             }
         }
@@ -377,7 +377,7 @@ namespace Cyotek.Windows.Forms
                 {
                     _cellContextMenuStrip = value;
 
-                    this.OnCellContextMenuStripChanged(EventArgs.Empty);
+                    OnCellContextMenuStripChanged(EventArgs.Empty);
                 }
             }
         }
@@ -389,11 +389,11 @@ namespace Cyotek.Windows.Forms
             get { return _cellSize; }
             set
             {
-                if (this.CellSize != value)
+                if (CellSize != value)
                 {
                     _cellSize = value;
 
-                    this.OnCellSizeChanged(EventArgs.Empty);
+                    OnCellSizeChanged(EventArgs.Empty);
                 }
             }
         }
@@ -405,17 +405,17 @@ namespace Cyotek.Windows.Forms
             get { return _colorIndex; }
             set
             {
-                if (this.ColorIndex != value)
+                if (ColorIndex != value)
                 {
                     _previousColorIndex = _colorIndex;
                     _colorIndex = value;
 
                     if (value != InvalidIndex)
                     {
-                        this.Color = this.GetColor(value);
+                        Color = GetColor(value);
                     }
 
-                    this.OnColorIndexChanged(EventArgs.Empty);
+                    OnColorIndexChanged(EventArgs.Empty);
                 }
             }
         }
@@ -432,13 +432,13 @@ namespace Cyotek.Windows.Forms
                     throw new ArgumentNullException(nameof(value));
                 }
 
-                if (this.Colors != value)
+                if (Colors != value)
                 {
-                    this.RemoveEventHandlers(_colors);
+                    RemoveEventHandlers(_colors);
 
                     _colors = value;
 
-                    this.OnColorsChanged(EventArgs.Empty);
+                    OnColorsChanged(EventArgs.Empty);
                 }
             }
         }
@@ -455,12 +455,12 @@ namespace Cyotek.Windows.Forms
                     throw new ArgumentOutOfRangeException(nameof(value), value, "Number of columns cannot be less than zero.");
                 }
 
-                if (this.Columns != value)
+                if (Columns != value)
                 {
                     _columns = value;
-                    this.CalculateGridSize();
+                    CalculateGridSize();
 
-                    this.OnColumnsChanged(EventArgs.Empty);
+                    OnColumnsChanged(EventArgs.Empty);
                 }
             }
         }
@@ -468,7 +468,7 @@ namespace Cyotek.Windows.Forms
         [Browsable(false)]
         public Point CurrentCell
         {
-            get { return this.GetCell(this.ColorIndex); }
+            get { return GetCell(ColorIndex); }
         }
 
         [Browsable(false)]
@@ -478,13 +478,13 @@ namespace Cyotek.Windows.Forms
             get { return _customColors; }
             set
             {
-                if (this.CustomColors != value)
+                if (CustomColors != value)
                 {
-                    this.RemoveEventHandlers(_customColors);
+                    RemoveEventHandlers(_customColors);
 
                     _customColors = value;
 
-                    this.OnCustomColorsChanged(EventArgs.Empty);
+                    OnCustomColorsChanged(EventArgs.Empty);
                 }
             }
         }
@@ -496,11 +496,11 @@ namespace Cyotek.Windows.Forms
             get { return _editMode; }
             set
             {
-                if (this.EditMode != value)
+                if (EditMode != value)
                 {
                     _editMode = value;
 
-                    this.OnEditModeChanged(EventArgs.Empty);
+                    OnEditModeChanged(EventArgs.Empty);
                 }
             }
         }
@@ -528,12 +528,12 @@ namespace Cyotek.Windows.Forms
             get { return _hotIndex; }
             set
             {
-                if (this.HotIndex != value)
+                if (HotIndex != value)
                 {
-                    _previousHotIndex = this.HotIndex;
+                    _previousHotIndex = HotIndex;
                     _hotIndex = value;
 
-                    this.OnHotIndexChanged(EventArgs.Empty);
+                    OnHotIndexChanged(EventArgs.Empty);
                 }
             }
         }
@@ -552,11 +552,11 @@ namespace Cyotek.Windows.Forms
             get { return _palette; }
             set
             {
-                if (this.Palette != value)
+                if (Palette != value)
                 {
                     _palette = value;
 
-                    this.OnPaletteChanged(EventArgs.Empty);
+                    OnPaletteChanged(EventArgs.Empty);
                 }
             }
         }
@@ -568,11 +568,11 @@ namespace Cyotek.Windows.Forms
             get { return _selectedCellStyle; }
             set
             {
-                if (this.SelectedCellStyle != value)
+                if (SelectedCellStyle != value)
                 {
                     _selectedCellStyle = value;
 
-                    this.OnSelectedCellStyleChanged(EventArgs.Empty);
+                    OnSelectedCellStyleChanged(EventArgs.Empty);
                 }
             }
         }
@@ -584,11 +584,11 @@ namespace Cyotek.Windows.Forms
             get { return _showCustomColors; }
             set
             {
-                if (this.ShowCustomColors != value)
+                if (ShowCustomColors != value)
                 {
                     _showCustomColors = value;
 
-                    this.OnShowCustomColorsChanged(EventArgs.Empty);
+                    OnShowCustomColorsChanged(EventArgs.Empty);
                 }
             }
         }
@@ -600,11 +600,11 @@ namespace Cyotek.Windows.Forms
             get { return _showToolTips; }
             set
             {
-                if (this.ShowToolTips != value)
+                if (ShowToolTips != value)
                 {
                     _showToolTips = value;
 
-                    this.OnShowToolTipsChanged(EventArgs.Empty);
+                    OnShowToolTipsChanged(EventArgs.Empty);
                 }
             }
         }
@@ -616,11 +616,11 @@ namespace Cyotek.Windows.Forms
             get { return _spacing; }
             set
             {
-                if (this.Spacing != value)
+                if (Spacing != value)
                 {
                     _spacing = value;
 
-                    this.OnSpacingChanged(EventArgs.Empty);
+                    OnSpacingChanged(EventArgs.Empty);
                 }
             }
         }
@@ -665,30 +665,30 @@ namespace Cyotek.Windows.Forms
         {
             int newIndex;
 
-            newIndex = this.GetColorIndex(value);
+            newIndex = GetColorIndex(value);
 
             if (newIndex == InvalidIndex)
             {
-                if (this.AutoAddColors)
+                if (AutoAddColors)
                 {
-                    this.CustomColors.Add(value);
+                    CustomColors.Add(value);
                 }
                 else
                 {
-                    if (this.CustomColors == null)
+                    if (CustomColors == null)
                     {
-                        this.CustomColors = new ColorCollection();
-                        this.CustomColors.Add(value);
+                        CustomColors = new ColorCollection();
+                        CustomColors.Add(value);
                     }
                     else
                     {
-                        this.CustomColors[0] = value;
+                        CustomColors[0] = value;
                     }
 
-                    newIndex = this.GetColorIndex(value);
+                    newIndex = GetColorIndex(value);
                 }
 
-                this.RefreshColors();
+                RefreshColors();
             }
 
             return newIndex;
@@ -712,9 +712,9 @@ namespace Cyotek.Windows.Forms
                 _updateCount--;
             }
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate();
+                Invalidate();
             }
         }
 
@@ -729,7 +729,7 @@ namespace Cyotek.Windows.Forms
         /// </returns>
         public Rectangle GetCellBounds(int index)
         {
-            if (index < 0 || index > this.Colors.Count + this.CustomColors.Count - 1)
+            if (index < 0 || index > Colors.Count + CustomColors.Count - 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(index));
             }
@@ -743,8 +743,8 @@ namespace Cyotek.Windows.Forms
             int colorCount;
             int customColorCount;
 
-            colorCount = this.Colors != null ? this.Colors.Count : 0;
-            customColorCount = this.CustomColors != null ? this.CustomColors.Count : 0;
+            colorCount = Colors != null ? Colors.Count : 0;
+            customColorCount = CustomColors != null ? CustomColors.Count : 0;
 
             if (index < 0 || index > colorCount + customColorCount)
             {
@@ -752,7 +752,7 @@ namespace Cyotek.Windows.Forms
             }
             else
             {
-                result = index > colorCount - 1 ? this.CustomColors[index - colorCount] : this.Colors[index];
+                result = index > colorCount - 1 ? CustomColors[index - colorCount] : Colors[index];
             }
 
             return result;
@@ -764,8 +764,8 @@ namespace Cyotek.Windows.Forms
             int colorCount;
             int customColorCount;
 
-            colorCount = this.Colors != null ? this.Colors.Count : 0;
-            customColorCount = this.CustomColors != null ? this.CustomColors.Count : 0;
+            colorCount = Colors != null ? Colors.Count : 0;
+            customColorCount = CustomColors != null ? CustomColors.Count : 0;
 
             if (colorCount < 0 || colorIndex > colorCount + customColorCount)
             {
@@ -784,14 +784,14 @@ namespace Cyotek.Windows.Forms
             int index;
             ColorSource result;
 
-            index = this.Colors.IndexOf(color);
+            index = Colors.IndexOf(color);
             if (index != InvalidIndex)
             {
                 result = ColorSource.Standard;
             }
             else
             {
-                index = this.CustomColors.IndexOf(color);
+                index = CustomColors.IndexOf(color);
                 result = index != InvalidIndex ? ColorSource.Custom : ColorSource.None;
             }
 
@@ -800,7 +800,7 @@ namespace Cyotek.Windows.Forms
 
         public override Size GetPreferredSize(Size proposedSize)
         {
-            return this.AutoSize ? this.GetAutoSize() : base.GetPreferredSize(proposedSize);
+            return AutoSize ? GetAutoSize() : base.GetPreferredSize(proposedSize);
         }
 
         public ColorHitTestInfo HitTest(Point point)
@@ -820,8 +820,8 @@ namespace Cyotek.Windows.Forms
             result.Index = colorIndex;
             if (colorIndex != InvalidIndex)
             {
-                result.Color = colorIndex < this.Colors.Count + this.CustomColors.Count ? this.GetColor(colorIndex) : Color.White;
-                result.Source = this.GetColorSource(colorIndex);
+                result.Color = colorIndex < Colors.Count + CustomColors.Count ? GetColor(colorIndex) : Color.White;
+                result.Source = GetColorSource(colorIndex);
             }
             else
             {
@@ -833,25 +833,25 @@ namespace Cyotek.Windows.Forms
 
         public void Invalidate(int index)
         {
-            if (this.AllowPainting && index != InvalidIndex)
+            if (AllowPainting && index != InvalidIndex)
             {
                 Rectangle bounds;
 
                 if (_colorRegions.TryGetValue(index, out bounds))
                 {
-                    if (this.SelectedCellStyle == ColorGridSelectedCellStyle.Zoomed)
+                    if (SelectedCellStyle == ColorGridSelectedCellStyle.Zoomed)
                     {
-                        bounds.Inflate(this.Padding.Left, this.Padding.Top);
+                        bounds.Inflate(Padding.Left, Padding.Top);
                     }
 
-                    this.Invalidate(bounds);
+                    Invalidate(bounds);
                 }
             }
         }
 
         public void Navigate(int offsetX, int offsetY)
         {
-            this.Navigate(offsetX, offsetY, NavigationOrigin.Current);
+            Navigate(offsetX, offsetY, NavigationOrigin.Current);
         }
 
         public virtual void Navigate(int offsetX, int offsetY, NavigationOrigin origin)
@@ -868,10 +868,10 @@ namespace Cyotek.Windows.Forms
                     cellLocation = Point.Empty;
                     break;
                 case NavigationOrigin.End:
-                    cellLocation = new Point(this.ActualColumns - 1, this.PrimaryRows + this.CustomRows - 1);
+                    cellLocation = new Point(ActualColumns - 1, PrimaryRows + CustomRows - 1);
                     break;
                 default:
-                    cellLocation = this.CurrentCell;
+                    cellLocation = CurrentCell;
                     break;
             }
 
@@ -880,13 +880,13 @@ namespace Cyotek.Windows.Forms
                 cellLocation = Point.Empty; // If no cell is selected, assume the first one is for the purpose of keyboard navigation
             }
 
-            offsetCellLocation = this.GetCellOffset(cellLocation, offsetX, offsetY);
+            offsetCellLocation = GetCellOffset(cellLocation, offsetX, offsetY);
             row = offsetCellLocation.Y;
             column = offsetCellLocation.X;
-            index = this.GetCellIndex(column, row);
+            index = GetCellIndex(column, row);
             if (index != InvalidIndex)
             {
-                this.ColorIndex = index;
+                ColorIndex = index;
             }
         }
 
@@ -895,12 +895,12 @@ namespace Cyotek.Windows.Forms
             int w;
             int h;
 
-            w = ((this.ClientSize.Width - this.Padding.Horizontal) / this.ActualColumns) - this.Spacing.Width;
-            h = ((this.ClientSize.Height - this.Padding.Vertical) / (this.PrimaryRows + this.CustomRows)) - this.Spacing.Height;
+            w = ((ClientSize.Width - Padding.Horizontal) / ActualColumns) - Spacing.Width;
+            h = ((ClientSize.Height - Padding.Vertical) / (PrimaryRows + CustomRows)) - Spacing.Height;
 
             if (w > 0 && h > 0)
             {
-                this.CellSize = new Size(w, h);
+                CellSize = new Size(w, h);
             }
         }
 
@@ -909,22 +909,22 @@ namespace Cyotek.Windows.Forms
             int primaryRows;
             int customRows;
 
-            this.ActualColumns = this.Columns != 0 ? this.Columns : (this.ClientSize.Width + this.Spacing.Width - this.Padding.Vertical) / (this.CellSize.Width + this.Spacing.Width);
-            if (this.ActualColumns < 1)
+            ActualColumns = Columns != 0 ? Columns : (ClientSize.Width + Spacing.Width - Padding.Vertical) / (CellSize.Width + Spacing.Width);
+            if (ActualColumns < 1)
             {
-                this.ActualColumns = 1;
+                ActualColumns = 1;
             }
 
-            primaryRows = this.GetRows(this.Colors != null ? this.Colors.Count : 0);
+            primaryRows = GetRows(Colors != null ? Colors.Count : 0);
             if (primaryRows == 0)
             {
                 primaryRows = 1;
             }
 
-            customRows = this.ShowCustomColors ? this.GetRows(this.CustomColors != null ? this.CustomColors.Count : 0) : 0;
+            customRows = ShowCustomColors ? GetRows(CustomColors != null ? CustomColors.Count : 0) : 0;
 
-            this.PrimaryRows = primaryRows;
-            this.CustomRows = customRows;
+            PrimaryRows = primaryRows;
+            CustomRows = customRows;
         }
 
         protected virtual Brush CreateTransparencyBrush()
@@ -946,16 +946,16 @@ namespace Cyotek.Windows.Forms
                 int rows;
                 int index;
 
-                rows = this.GetRows(colors.Count);
+                rows = GetRows(colors.Count);
                 index = 0;
 
                 for (int row = 0; row < rows; row++)
                 {
-                    for (int column = 0; column < this.ActualColumns; column++)
+                    for (int column = 0; column < ActualColumns; column++)
                     {
                         if (index < colors.Count)
                         {
-                            _colorRegions.Add(rangeStart + index, new Rectangle(this.Padding.Left + (column * (this.CellSize.Width + this.Spacing.Width)), offset + (row * (this.CellSize.Height + this.Spacing.Height)), this.CellSize.Width, this.CellSize.Height));
+                            _colorRegions.Add(rangeStart + index, new Rectangle(Padding.Left + (column * (CellSize.Width + Spacing.Width)), offset + (row * (CellSize.Height + Spacing.Height)), CellSize.Width, CellSize.Height));
                         }
 
                         index++;
@@ -968,8 +968,8 @@ namespace Cyotek.Windows.Forms
         {
             if (disposing)
             {
-                this.RemoveEventHandlers(_colors);
-                this.RemoveEventHandlers(_customColors);
+                RemoveEventHandlers(_colors);
+                RemoveEventHandlers(_customColors);
 
                 _toolTip?.Dispose();
 
@@ -983,13 +983,13 @@ namespace Cyotek.Windows.Forms
         {
             using (ColorPickerDialog dialog = new ColorPickerDialog())
             {
-                dialog.Color = this.GetColor(colorIndex);
+                dialog.Color = GetColor(colorIndex);
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
-                    this.BeginUpdate();
-                    this.SetColor(colorIndex, dialog.Color);
-                    this.Color = dialog.Color;
-                    this.EndUpdate();
+                    BeginUpdate();
+                    SetColor(colorIndex, dialog.Color);
+                    Color = dialog.Color;
+                    EndUpdate();
                 }
             }
         }
@@ -999,44 +999,44 @@ namespace Cyotek.Windows.Forms
             int offset;
             int width;
 
-            offset = this.CustomRows != 0 ? this.SeparatorHeight : 0;
-            if (this.Columns != 0)
+            offset = CustomRows != 0 ? SeparatorHeight : 0;
+            if (Columns != 0)
             {
-                width = ((this.CellSize.Width + this.Spacing.Width) * this.ActualColumns) + this.Padding.Horizontal - this.Spacing.Width;
+                width = ((CellSize.Width + Spacing.Width) * ActualColumns) + Padding.Horizontal - Spacing.Width;
             }
             else
             {
-                width = this.ClientSize.Width;
+                width = ClientSize.Width;
             }
 
-            return new Size(width, ((this.CellSize.Height + this.Spacing.Height) * (this.PrimaryRows + this.CustomRows)) + offset + this.Padding.Vertical - this.Spacing.Height);
+            return new Size(width, ((CellSize.Height + Spacing.Height) * (PrimaryRows + CustomRows)) + offset + Padding.Vertical - Spacing.Height);
         }
 
         protected int GetCellIndex(Point point)
         {
-            return this.GetCellIndex(point.X, point.Y);
+            return GetCellIndex(point.X, point.Y);
         }
 
         protected virtual int GetCellIndex(int column, int row)
         {
             int result;
 
-            if (column >= 0 && column < this.ActualColumns && row >= 0 && row < this.PrimaryRows + this.CustomRows)
+            if (column >= 0 && column < ActualColumns && row >= 0 && row < PrimaryRows + CustomRows)
             {
                 int lastStandardRowOffset;
 
-                lastStandardRowOffset = (this.PrimaryRows * this.ActualColumns) - this.Colors.Count;
-                result = (row * this.ActualColumns) + column;
-                if (row == this.PrimaryRows - 1 && column >= this.ActualColumns - lastStandardRowOffset)
+                lastStandardRowOffset = (PrimaryRows * ActualColumns) - Colors.Count;
+                result = (row * ActualColumns) + column;
+                if (row == PrimaryRows - 1 && column >= ActualColumns - lastStandardRowOffset)
                 {
                     result -= lastStandardRowOffset;
                 }
-                if (row >= this.PrimaryRows)
+                if (row >= PrimaryRows)
                 {
                     result -= lastStandardRowOffset;
                 }
 
-                if (result > this.Colors.Count + this.CustomColors.Count - 1)
+                if (result > Colors.Count + CustomColors.Count - 1)
                 {
                     result = InvalidIndex;
                 }
@@ -1051,7 +1051,7 @@ namespace Cyotek.Windows.Forms
 
         protected Point GetCellOffset(int columnOffset, int rowOffset)
         {
-            return this.GetCellOffset(this.CurrentCell, columnOffset, rowOffset);
+            return GetCellOffset(CurrentCell, columnOffset, rowOffset);
         }
 
         protected Point GetCellOffset(Point cell, int columnOffset, int rowOffset)
@@ -1061,13 +1061,13 @@ namespace Cyotek.Windows.Forms
             int lastStandardRowOffset;
             int lastStandardRowLastColumn;
 
-            lastStandardRowOffset = (this.PrimaryRows * this.ActualColumns) - this.Colors.Count;
-            lastStandardRowLastColumn = this.ActualColumns - lastStandardRowOffset;
+            lastStandardRowOffset = (PrimaryRows * ActualColumns) - Colors.Count;
+            lastStandardRowLastColumn = ActualColumns - lastStandardRowOffset;
             column = cell.X + columnOffset;
             row = cell.Y + rowOffset;
 
             // if the row is the last row, but there aren't enough columns to fill the row - nudge it to the last available
-            if (row == this.PrimaryRows - 1 && column >= lastStandardRowLastColumn)
+            if (row == PrimaryRows - 1 && column >= lastStandardRowLastColumn)
             {
                 column = lastStandardRowLastColumn - 1;
             }
@@ -1075,16 +1075,16 @@ namespace Cyotek.Windows.Forms
             // wrap the column to the end of the previous row
             if (column < 0)
             {
-                column = this.ActualColumns - 1;
+                column = ActualColumns - 1;
                 row--;
-                if (row == this.PrimaryRows - 1)
+                if (row == PrimaryRows - 1)
                 {
-                    column = this.ActualColumns - (lastStandardRowOffset + 1);
+                    column = ActualColumns - (lastStandardRowOffset + 1);
                 }
             }
 
             // wrap to column to the start of the next row
-            if ((row == this.PrimaryRows - 1 && column >= this.ActualColumns - lastStandardRowOffset) || column >= this.ActualColumns)
+            if ((row == PrimaryRows - 1 && column >= ActualColumns - lastStandardRowOffset) || column >= ActualColumns)
             {
                 column = 0;
                 row++;
@@ -1097,13 +1097,13 @@ namespace Cyotek.Windows.Forms
         {
             int index;
 
-            index = this.Colors != null ? this.Colors.IndexOf(value) : InvalidIndex;
-            if (index == InvalidIndex && this.ShowCustomColors && this.CustomColors != null)
+            index = Colors != null ? Colors.IndexOf(value) : InvalidIndex;
+            if (index == InvalidIndex && ShowCustomColors && CustomColors != null)
             {
-                index = this.CustomColors.IndexOf(value);
+                index = CustomColors.IndexOf(value);
                 if (index != InvalidIndex)
                 {
-                    index += this.Colors.Count;
+                    index += Colors.Count;
                 }
             }
 
@@ -1112,17 +1112,17 @@ namespace Cyotek.Windows.Forms
 
         protected virtual ColorCollection GetPredefinedPalette()
         {
-            return ColorPalettes.GetPalette(this.Palette);
+            return ColorPalettes.GetPalette(Palette);
         }
 
         protected int GetRows(int count)
         {
             int rows;
 
-            if (count != 0 && this.ActualColumns > 0)
+            if (count != 0 && ActualColumns > 0)
             {
-                rows = count / this.ActualColumns;
-                if (count % this.ActualColumns != 0)
+                rows = count / ActualColumns;
+                if (count % ActualColumns != 0)
                 {
                     rows++;
                 }
@@ -1159,7 +1159,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventAutoAddColorsChanged];
+            handler = (EventHandler)Events[_eventAutoAddColorsChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1172,30 +1172,30 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.AutoFit && this.AutoSize)
+            if (AutoFit && AutoSize)
             {
-                this.AutoSize = false;
+                AutoSize = false;
             }
 
-            this.RefreshColors();
+            RefreshColors();
 
-            handler = (EventHandler)this.Events[_eventAutoFitChanged];
+            handler = (EventHandler)Events[_eventAutoFitChanged];
 
             handler?.Invoke(this, e);
         }
 
         protected override void OnAutoSizeChanged(EventArgs e)
         {
-            if (this.AutoSize && this.AutoFit)
+            if (AutoSize && AutoFit)
             {
-                this.AutoFit = false;
+                AutoFit = false;
             }
 
             base.OnAutoSizeChanged(e);
 
-            if (this.AutoSize)
+            if (AutoSize)
             {
-                this.SizeToFit();
+                SizeToFit();
             }
         }
 
@@ -1207,12 +1207,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate();
+                Invalidate();
             }
 
-            handler = (EventHandler)this.Events[_eventCellBorderColorChanged];
+            handler = (EventHandler)Events[_eventCellBorderColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1225,12 +1225,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate();
+                Invalidate();
             }
 
-            handler = (EventHandler)this.Events[_eventCellBorderStyleChanged];
+            handler = (EventHandler)Events[_eventCellBorderStyleChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1243,7 +1243,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventCellContextMenuStripChanged];
+            handler = (EventHandler)Events[_eventCellContextMenuStripChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1256,18 +1256,18 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.AutoSize)
+            if (AutoSize)
             {
-                this.SizeToFit();
+                SizeToFit();
             }
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.RefreshColors();
-                this.Invalidate();
+                RefreshColors();
+                Invalidate();
             }
 
-            handler = (EventHandler)this.Events[_eventCellSizeChanged];
+            handler = (EventHandler)Events[_eventCellSizeChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1280,7 +1280,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1293,13 +1293,13 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate(_previousColorIndex);
-                this.Invalidate(this.ColorIndex);
+                Invalidate(_previousColorIndex);
+                Invalidate(ColorIndex);
             }
 
-            handler = (EventHandler)this.Events[_eventColorIndexChanged];
+            handler = (EventHandler)Events[_eventColorIndexChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1312,11 +1312,11 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.AddEventHandlers(this.Colors);
+            AddEventHandlers(Colors);
 
-            this.RefreshColors();
+            RefreshColors();
 
-            handler = (EventHandler)this.Events[_eventColorsChanged];
+            handler = (EventHandler)Events[_eventColorsChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1329,9 +1329,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.RefreshColors();
+            RefreshColors();
 
-            handler = (EventHandler)this.Events[_eventColumnsChanged];
+            handler = (EventHandler)Events[_eventColumnsChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1344,10 +1344,10 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.AddEventHandlers(this.CustomColors);
-            this.RefreshColors();
+            AddEventHandlers(CustomColors);
+            RefreshColors();
 
-            handler = (EventHandler)this.Events[_eventCustomColorsChanged];
+            handler = (EventHandler)Events[_eventCustomColorsChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1360,7 +1360,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler<EditColorCancelEventArgs> handler;
 
-            handler = (EventHandler<EditColorCancelEventArgs>)this.Events[_eventEditingColor];
+            handler = (EventHandler<EditColorCancelEventArgs>)Events[_eventEditingColor];
 
             handler?.Invoke(this, e);
         }
@@ -1373,7 +1373,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventEditModeChanged];
+            handler = (EventHandler)Events[_eventEditModeChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1382,9 +1382,9 @@ namespace Cyotek.Windows.Forms
         {
             base.OnGotFocus(e);
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate(this.ColorIndex);
+                Invalidate(ColorIndex);
             }
         }
 
@@ -1396,47 +1396,47 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.SetToolTip();
+            SetToolTip();
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate(_previousHotIndex);
-                this.Invalidate(this.HotIndex);
+                Invalidate(_previousHotIndex);
+                Invalidate(HotIndex);
             }
 
-            handler = (EventHandler)this.Events[_eventHotIndexChanged];
+            handler = (EventHandler)Events[_eventHotIndexChanged];
 
             handler?.Invoke(this, e);
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
-            this.WasKeyPressed = true;
+            WasKeyPressed = true;
 
             switch (e.KeyData)
             {
                 case Keys.Down:
-                    this.Navigate(0, 1);
+                    Navigate(0, 1);
                     e.Handled = true;
                     break;
                 case Keys.Up:
-                    this.Navigate(0, -1);
+                    Navigate(0, -1);
                     e.Handled = true;
                     break;
                 case Keys.Left:
-                    this.Navigate(-1, 0);
+                    Navigate(-1, 0);
                     e.Handled = true;
                     break;
                 case Keys.Right:
-                    this.Navigate(1, 0);
+                    Navigate(1, 0);
                     e.Handled = true;
                     break;
                 case Keys.Home:
-                    this.Navigate(0, 0, NavigationOrigin.Begin);
+                    Navigate(0, 0, NavigationOrigin.Begin);
                     e.Handled = true;
                     break;
                 case Keys.End:
-                    this.Navigate(0, 0, NavigationOrigin.End);
+                    Navigate(0, 0, NavigationOrigin.End);
                     e.Handled = true;
                     break;
             }
@@ -1446,20 +1446,20 @@ namespace Cyotek.Windows.Forms
 
         protected override void OnKeyUp(KeyEventArgs e)
         {
-            if (this.WasKeyPressed && this.ColorIndex != InvalidIndex)
+            if (WasKeyPressed && ColorIndex != InvalidIndex)
             {
                 switch (e.KeyData)
                 {
                     case Keys.Enter:
                         ColorSource source;
 
-                        source = this.GetColorSource(this.ColorIndex);
+                        source = GetColorSource(ColorIndex);
 
-                        if ((source == ColorSource.Custom && this.EditMode != ColorEditingMode.None) || (source == ColorSource.Standard && this.EditMode == ColorEditingMode.Both))
+                        if ((source == ColorSource.Custom && EditMode != ColorEditingMode.None) || (source == ColorSource.Standard && EditMode == ColorEditingMode.Both))
                         {
                             e.Handled = true;
 
-                            this.StartColorEdit(this.ColorIndex);
+                            StartColorEdit(ColorIndex);
                         }
                         break;
                     case Keys.Apps:
@@ -1472,12 +1472,12 @@ namespace Cyotek.Windows.Forms
                         x = location.X;
                         y = location.Y + _cellSize.Height;
 
-                        this.ShowContextMenu(new Point(x, y));
+                        ShowContextMenu(new Point(x, y));
                         break;
                 }
             }
 
-            this.WasKeyPressed = false;
+            WasKeyPressed = false;
 
             base.OnKeyUp(e);
         }
@@ -1486,9 +1486,9 @@ namespace Cyotek.Windows.Forms
         {
             base.OnLostFocus(e);
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate(this.ColorIndex);
+                Invalidate(ColorIndex);
             }
         }
 
@@ -1498,11 +1498,11 @@ namespace Cyotek.Windows.Forms
 
             base.OnMouseDoubleClick(e);
 
-            hitTest = this.HitTest(e.Location);
+            hitTest = HitTest(e.Location);
 
-            if (e.Button == MouseButtons.Left && ((hitTest.Source == ColorSource.Custom && this.EditMode != ColorEditingMode.None) || (hitTest.Source == ColorSource.Standard && this.EditMode == ColorEditingMode.Both)))
+            if (e.Button == MouseButtons.Left && ((hitTest.Source == ColorSource.Custom && EditMode != ColorEditingMode.None) || (hitTest.Source == ColorSource.Standard && EditMode == ColorEditingMode.Both)))
             {
-                this.StartColorEdit(hitTest.Index);
+                StartColorEdit(hitTest.Index);
             }
         }
 
@@ -1510,28 +1510,28 @@ namespace Cyotek.Windows.Forms
         {
             base.OnMouseDown(e);
 
-            if (!this.Focused && this.TabStop)
+            if (!Focused && TabStop)
             {
-                this.Focus();
+                Focus();
             }
 
-            this.ProcessMouseClick(e);
+            ProcessMouseClick(e);
         }
 
         protected override void OnMouseLeave(EventArgs e)
         {
             base.OnMouseLeave(e);
 
-            this.HotIndex = InvalidIndex;
+            HotIndex = InvalidIndex;
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
 
-            this.HotIndex = this.HitTest(e.Location).Index;
+            HotIndex = HitTest(e.Location).Index;
 
-            this.ProcessMouseClick(e);
+            ProcessMouseClick(e);
         }
 
         protected override void OnMouseUp(MouseEventArgs e)
@@ -1542,14 +1542,14 @@ namespace Cyotek.Windows.Forms
             {
                 int index;
 
-                index = this.HitTest(e.Location).Index;
+                index = HitTest(e.Location).Index;
 
                 if (index != InvalidIndex)
                 {
-                    this.Focus();
-                    this.ColorIndex = index;
+                    Focus();
+                    ColorIndex = index;
 
-                    this.ShowContextMenu(e.Location);
+                    ShowContextMenu(e.Location);
                 }
             }
         }
@@ -1558,10 +1558,10 @@ namespace Cyotek.Windows.Forms
         {
             base.OnPaddingChanged(e);
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.RefreshColors();
-                this.Invalidate();
+                RefreshColors();
+                Invalidate();
             }
         }
 
@@ -1569,25 +1569,25 @@ namespace Cyotek.Windows.Forms
         {
             base.OnPaint(e);
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
                 int colorCount;
 
-                colorCount = this.Colors.Count;
+                colorCount = Colors.Count;
 
-                Debug.Print(e.ClipRectangle.Size == this.ClientSize ? "Performing full paint!" : "Performing partial paint!");
+                Debug.Print(e.ClipRectangle.Size == ClientSize ? "Performing full paint!" : "Performing partial paint!");
 
-                this.OnPaintBackground(e); // HACK: Easiest way of supporting things like BackgroundImage, BackgroundImageLayout etc as the PaintBackground event is no longer being called
+                OnPaintBackground(e); // HACK: Easiest way of supporting things like BackgroundImage, BackgroundImageLayout etc as the PaintBackground event is no longer being called
 
                 // draw a design time dotted grid
-                if (this.DesignMode)
+                if (DesignMode)
                 {
                     using (Pen pen = new Pen(SystemColors.ButtonShadow)
                     {
                         DashStyle = DashStyle.Dot
                     })
                     {
-                        e.Graphics.DrawRectangle(pen, 0, 0, this.Width - 1, this.Height - 1);
+                        e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
                     }
                 }
 
@@ -1599,35 +1599,35 @@ namespace Cyotek.Windows.Forms
                     bounds = _colorRegions[i];
                     if (e.ClipRectangle.IntersectsWith(bounds))
                     {
-                        this.PaintCell(e, i, i, this.Colors[i], bounds);
+                        PaintCell(e, i, i, Colors[i], bounds);
                     }
                 }
 
-                if (this.CustomColors.Count != 0 && this.ShowCustomColors)
+                if (CustomColors.Count != 0 && ShowCustomColors)
                 {
                     // draw a separator
-                    this.PaintSeparator(e);
+                    PaintSeparator(e);
 
                     // and the custom colors
-                    for (int i = 0; i < this.CustomColors.Count; i++)
+                    for (int i = 0; i < CustomColors.Count; i++)
                     {
                         Rectangle bounds;
 
                         if (_colorRegions.TryGetValue(colorCount + i, out bounds) && e.ClipRectangle.IntersectsWith(bounds))
                         {
-                            this.PaintCell(e, i, colorCount + i, this.CustomColors[i], bounds);
+                            PaintCell(e, i, colorCount + i, CustomColors[i], bounds);
                         }
                     }
                 }
 
                 // draw the selected color
-                if (this.SelectedCellStyle != ColorGridSelectedCellStyle.None && this.ColorIndex >= 0)
+                if (SelectedCellStyle != ColorGridSelectedCellStyle.None && ColorIndex >= 0)
                 {
                     Rectangle bounds;
 
-                    if (_colorRegions.TryGetValue(this.ColorIndex, out bounds) && e.ClipRectangle.IntersectsWith(bounds))
+                    if (_colorRegions.TryGetValue(ColorIndex, out bounds) && e.ClipRectangle.IntersectsWith(bounds))
                     {
-                        this.PaintSelectedCell(e, this.ColorIndex, this.Color, bounds);
+                        PaintSelectedCell(e, ColorIndex, Color, bounds);
                     }
                 }
             }
@@ -1641,16 +1641,16 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.Colors = this.GetPredefinedPalette();
+            Colors = GetPredefinedPalette();
 
-            handler = (EventHandler)this.Events[_eventPaletteChanged];
+            handler = (EventHandler)Events[_eventPaletteChanged];
 
             handler?.Invoke(this, e);
         }
 
         protected override void OnResize(EventArgs e)
         {
-            this.RefreshColors();
+            RefreshColors();
 
             base.OnResize(e);
         }
@@ -1663,12 +1663,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate();
+                Invalidate();
             }
 
-            handler = (EventHandler)this.Events[_eventSelectedCellStyleChanged];
+            handler = (EventHandler)Events[_eventSelectedCellStyleChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1681,9 +1681,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.RefreshColors();
+            RefreshColors();
 
-            handler = (EventHandler)this.Events[_eventShowCustomColorsChanged];
+            handler = (EventHandler)Events[_eventShowCustomColorsChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1696,7 +1696,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.ShowToolTips)
+            if (ShowToolTips)
             {
                 _toolTip = new ToolTip();
             }
@@ -1706,7 +1706,7 @@ namespace Cyotek.Windows.Forms
                 _toolTip = null;
             }
 
-            handler = (EventHandler)this.Events[_eventShowToolTipsChanged];
+            handler = (EventHandler)Events[_eventShowToolTipsChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1719,18 +1719,18 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.AutoSize)
+            if (AutoSize)
             {
-                this.SizeToFit();
+                SizeToFit();
             }
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.RefreshColors();
-                this.Invalidate();
+                RefreshColors();
+                Invalidate();
             }
 
-            handler = (EventHandler)this.Events[_eventSpacingChanged];
+            handler = (EventHandler)Events[_eventSpacingChanged];
 
             handler?.Invoke(this, e);
         }
@@ -1739,7 +1739,7 @@ namespace Cyotek.Windows.Forms
         {
             if (color.A != 255)
             {
-                this.PaintTransparentCell(e, bounds);
+                PaintTransparentCell(e, bounds);
             }
 
             using (Brush brush = new SolidBrush(color))
@@ -1747,10 +1747,10 @@ namespace Cyotek.Windows.Forms
                 e.Graphics.FillRectangle(brush, bounds);
             }
 
-            switch (this.CellBorderStyle)
+            switch (CellBorderStyle)
             {
                 case ColorCellBorderStyle.FixedSingle:
-                    using (Pen pen = new Pen(this.CellBorderColor))
+                    using (Pen pen = new Pen(CellBorderColor))
                     {
                         e.Graphics.DrawRectangle(pen, bounds.Left, bounds.Top, bounds.Width - 1, bounds.Height - 1);
                     }
@@ -1765,7 +1765,7 @@ namespace Cyotek.Windows.Forms
                     shadedInner = new HslColor(color);
                     shadedInner.L -= 0.20;
 
-                    using (Pen pen = new Pen(this.CellBorderColor))
+                    using (Pen pen = new Pen(CellBorderColor))
                     {
                         e.Graphics.DrawRectangle(pen, bounds.Left, bounds.Top, bounds.Width - 1, bounds.Height - 1);
                     }
@@ -1781,7 +1781,7 @@ namespace Cyotek.Windows.Forms
                     break;
             }
 
-            if (this.HotIndex != InvalidIndex && this.HotIndex == cellIndex)
+            if (HotIndex != InvalidIndex && HotIndex == cellIndex)
             {
                 e.Graphics.DrawRectangle(Pens.Black, bounds.Left, bounds.Top, bounds.Width - 1, bounds.Height - 1);
                 e.Graphics.DrawRectangle(Pens.White, bounds.Left + 1, bounds.Top + 1, bounds.Width - 3, bounds.Height - 3);
@@ -1790,10 +1790,10 @@ namespace Cyotek.Windows.Forms
 
         protected virtual void PaintSelectedCell(PaintEventArgs e, int colorIndex, Color color, Rectangle bounds)
         {
-            switch (this.SelectedCellStyle)
+            switch (SelectedCellStyle)
             {
                 case ColorGridSelectedCellStyle.Standard:
-                    if (this.Focused)
+                    if (Focused)
                     {
                         ControlPaint.DrawFocusRectangle(e.Graphics, bounds);
                     }
@@ -1804,20 +1804,20 @@ namespace Cyotek.Windows.Forms
                     break;
                 case ColorGridSelectedCellStyle.Zoomed:
                     // make the cell larger according to the padding
-                    if (this.SelectedCellStyle == ColorGridSelectedCellStyle.Zoomed)
+                    if (SelectedCellStyle == ColorGridSelectedCellStyle.Zoomed)
                     {
-                        bounds.Inflate(this.Padding.Left, this.Padding.Top);
+                        bounds.Inflate(Padding.Left, Padding.Top);
                     }
 
                     // fill the inner
                     e.Graphics.FillRectangle(Brushes.White, bounds);
-                    if (this.SelectedCellStyle == ColorGridSelectedCellStyle.Zoomed)
+                    if (SelectedCellStyle == ColorGridSelectedCellStyle.Zoomed)
                     {
                         bounds.Inflate(-3, -3);
                     }
                     if (color.A != 255)
                     {
-                        this.PaintTransparentCell(e, bounds);
+                        PaintTransparentCell(e, bounds);
                     }
 
                     using (Brush brush = new SolidBrush(color))
@@ -1826,7 +1826,7 @@ namespace Cyotek.Windows.Forms
                     }
 
                     // draw a border
-                    if (this.Focused)
+                    if (Focused)
                     {
                         bounds = new Rectangle(bounds.Left - 2, bounds.Top - 2, bounds.Width + 4, bounds.Height + 4);
                         ControlPaint.DrawFocusRectangle(e.Graphics, bounds);
@@ -1835,7 +1835,7 @@ namespace Cyotek.Windows.Forms
                     {
                         bounds = new Rectangle(bounds.Left - 2, bounds.Top - 2, bounds.Width + 3, bounds.Height + 3);
 
-                        using (Pen pen = new Pen(this.CellBorderColor))
+                        using (Pen pen = new Pen(CellBorderColor))
                         {
                             e.Graphics.DrawRectangle(pen, bounds);
                         }
@@ -1851,12 +1851,12 @@ namespace Cyotek.Windows.Forms
             int x2;
             int y2;
 
-            x1 = this.Padding.Left;
-            x2 = this.ClientSize.Width - this.Padding.Right;
-            y1 = (this.SeparatorHeight / 2) + this.Padding.Top + (this.PrimaryRows * (this.CellSize.Height + this.Spacing.Height)) + 1 - this.Spacing.Height;
+            x1 = Padding.Left;
+            x2 = ClientSize.Width - Padding.Right;
+            y1 = (SeparatorHeight / 2) + Padding.Top + (PrimaryRows * (CellSize.Height + Spacing.Height)) + 1 - Spacing.Height;
             y2 = y1;
 
-            using (Pen pen = new Pen(this.CellBorderColor))
+            using (Pen pen = new Pen(CellBorderColor))
             {
                 e.Graphics.DrawLine(pen, x1, y1, x2, y2);
             }
@@ -1866,7 +1866,7 @@ namespace Cyotek.Windows.Forms
         {
             if (_cellBackgroundBrush == null)
             {
-                _cellBackgroundBrush = this.CreateTransparencyBrush();
+                _cellBackgroundBrush = CreateTransparencyBrush();
             }
 
             e.Graphics.FillRectangle(_cellBackgroundBrush, bounds);
@@ -1878,50 +1878,50 @@ namespace Cyotek.Windows.Forms
             {
                 ColorHitTestInfo hitTest;
 
-                hitTest = this.HitTest(e.Location);
+                hitTest = HitTest(e.Location);
 
                 if (hitTest.Source != ColorSource.None)
                 {
-                    this.Color = hitTest.Color;
-                    this.ColorIndex = hitTest.Index;
+                    Color = hitTest.Color;
+                    ColorIndex = hitTest.Index;
                 }
             }
         }
 
         protected virtual void RefreshColors()
         {
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
                 Debug.Print("Calculating colors...");
 
-                this.CalculateGridSize();
-                if (this.AutoFit)
+                CalculateGridSize();
+                if (AutoFit)
                 {
-                    this.CalculateCellSize();
+                    CalculateCellSize();
                 }
-                else if (this.AutoSize)
+                else if (AutoSize)
                 {
-                    this.SizeToFit();
+                    SizeToFit();
                 }
 
                 _colorRegions.Clear();
 
-                if (this.Colors != null)
+                if (Colors != null)
                 {
-                    this.DefineColorRegions(this.Colors, 0, this.Padding.Top);
-                    if (this.ShowCustomColors)
+                    DefineColorRegions(Colors, 0, Padding.Top);
+                    if (ShowCustomColors)
                     {
-                        this.DefineColorRegions(this.CustomColors, this.Colors.Count, this.Padding.Top + this.SeparatorHeight + ((this.CellSize.Height + this.Spacing.Height) * this.PrimaryRows));
+                        DefineColorRegions(CustomColors, Colors.Count, Padding.Top + SeparatorHeight + ((CellSize.Height + Spacing.Height) * PrimaryRows));
                     }
 
-                    this.ColorIndex = this.GetColorIndex(this.Color);
+                    ColorIndex = GetColorIndex(Color);
 
-                    if (!this.Color.IsEmpty && this.ColorIndex == InvalidIndex && this.AutoAddColors && this.ShowCustomColors)
+                    if (!Color.IsEmpty && ColorIndex == InvalidIndex && AutoAddColors && ShowCustomColors)
                     {
-                        this.AddCustomColor(this.Color);
+                        AddCustomColor(Color);
                     }
 
-                    this.Invalidate();
+                    Invalidate();
                 }
             }
         }
@@ -1930,20 +1930,20 @@ namespace Cyotek.Windows.Forms
         {
             int colorCount;
 
-            colorCount = this.Colors.Count;
+            colorCount = Colors.Count;
 
-            if (colorIndex < 0 || colorIndex > colorCount + this.CustomColors.Count)
+            if (colorIndex < 0 || colorIndex > colorCount + CustomColors.Count)
             {
                 throw new ArgumentOutOfRangeException(nameof(colorIndex));
             }
 
             if (colorIndex > colorCount - 1)
             {
-                this.CustomColors[colorIndex - colorCount] = color;
+                CustomColors[colorIndex - colorCount] = color;
             }
             else
             {
-                this.Colors[colorIndex] = color;
+                Colors[colorIndex] = color;
             }
         }
 
@@ -1951,16 +1951,16 @@ namespace Cyotek.Windows.Forms
         {
             if (value != null)
             {
-                value.ItemInserted += this.ColorsCollectionChangedHandler;
-                value.ItemRemoved += this.ColorsCollectionChangedHandler;
-                value.ItemsCleared += this.ColorsCollectionChangedHandler;
-                value.ItemReplaced += this.ColorsCollectionItemReplacedHandler;
+                value.ItemInserted += ColorsCollectionChangedHandler;
+                value.ItemRemoved += ColorsCollectionChangedHandler;
+                value.ItemsCleared += ColorsCollectionChangedHandler;
+                value.ItemReplaced += ColorsCollectionItemReplacedHandler;
             }
         }
 
         private void ColorsCollectionChangedHandler(object sender, ColorCollectionEventArgs e)
         {
-            this.RefreshColors();
+            RefreshColors();
         }
 
         private void ColorsCollectionItemReplacedHandler(object sender, ColorCollectionEventArgs e)
@@ -1970,21 +1970,21 @@ namespace Cyotek.Windows.Forms
 
             collection = (ColorCollection)sender;
             index = _colorIndex;
-            if (index != InvalidIndex && ReferenceEquals(collection, this.CustomColors))
+            if (index != InvalidIndex && ReferenceEquals(collection, CustomColors))
             {
-                index -= this.Colors.Count;
+                index -= Colors.Count;
             }
 
-            if (index >= 0 && index < collection.Count && collection[index] != this.Color)
+            if (index >= 0 && index < collection.Count && collection[index] != Color)
             {
                 Debug.Print("Replacing index {0} with {1}", index, collection[index]);
 
                 _previousColorIndex = index;
                 _colorIndex = -1;
-                this.ColorIndex = index;
+                ColorIndex = index;
             }
 
-            this.Invalidate(e.Index);
+            Invalidate(e.Index);
         }
 
         private Point GetCell(int index)
@@ -1997,19 +1997,19 @@ namespace Cyotek.Windows.Forms
                 row = -1;
                 column = -1;
             }
-            else if (index >= this.Colors.Count)
+            else if (index >= Colors.Count)
             {
                 // custom color
-                index -= this.Colors.Count;
-                row = index / this.ActualColumns;
-                column = index - (row * this.ActualColumns);
-                row += this.PrimaryRows;
+                index -= Colors.Count;
+                row = index / ActualColumns;
+                column = index - (row * ActualColumns);
+                row += PrimaryRows;
             }
             else
             {
                 // normal row
-                row = index / this.ActualColumns;
-                column = index - (row * this.ActualColumns);
+                row = index / ActualColumns;
+                column = index - (row * ActualColumns);
             }
 
             return new Point(column, row);
@@ -2019,18 +2019,18 @@ namespace Cyotek.Windows.Forms
         {
             if (value != null)
             {
-                value.ItemInserted -= this.ColorsCollectionChangedHandler;
-                value.ItemRemoved -= this.ColorsCollectionChangedHandler;
-                value.ItemsCleared -= this.ColorsCollectionChangedHandler;
-                value.ItemReplaced -= this.ColorsCollectionItemReplacedHandler;
+                value.ItemInserted -= ColorsCollectionChangedHandler;
+                value.ItemRemoved -= ColorsCollectionChangedHandler;
+                value.ItemsCleared -= ColorsCollectionChangedHandler;
+                value.ItemReplaced -= ColorsCollectionItemReplacedHandler;
             }
         }
 
         private void SetToolTip()
         {
-            if (this.ShowToolTips)
+            if (ShowToolTips)
             {
-                if (this.ShowToolTips)
+                if (ShowToolTips)
                 {
 #if USENAMEHACK
         string name;
@@ -2051,7 +2051,7 @@ namespace Cyotek.Windows.Forms
 
         _toolTip.SetToolTip(this, name);
 #else
-                    _toolTip.SetToolTip(this, this.HotIndex != InvalidIndex ? this.GetColor(this.HotIndex).Name : null);
+                    _toolTip.SetToolTip(this, HotIndex != InvalidIndex ? GetColor(HotIndex).Name : null);
 #endif
                 }
             }
@@ -2064,19 +2064,19 @@ namespace Cyotek.Windows.Forms
 
         private void SizeToFit()
         {
-            this.Size = this.GetAutoSize();
+            Size = GetAutoSize();
         }
 
         private void StartColorEdit(int index)
         {
             EditColorCancelEventArgs e;
 
-            e = new EditColorCancelEventArgs(this.GetColor(index), index);
-            this.OnEditingColor(e);
+            e = new EditColorCancelEventArgs(GetColor(index), index);
+            OnEditingColor(e);
 
             if (!e.Cancel)
             {
-                this.EditColor(index);
+                EditColor(index);
             }
         }
 
@@ -2087,8 +2087,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         [Category("Appearance")]
@@ -2107,11 +2107,11 @@ namespace Cyotek.Windows.Forms
                     // the new color matches the color at the current index, so don't change the index
                     // this stops the selection hopping about if you have duplicate colors in a palette
                     // otherwise, if the colors don't match, then find the index that does
-                    newIndex = this.GetColor(this.ColorIndex) == value ? this.ColorIndex : this.GetColorIndex(value);
+                    newIndex = GetColor(ColorIndex) == value ? ColorIndex : GetColorIndex(value);
 
                     if (newIndex == InvalidIndex)
                     {
-                        newIndex = this.AddCustomColor(value);
+                        newIndex = AddCustomColor(value);
                     }
                 }
                 else
@@ -2119,9 +2119,9 @@ namespace Cyotek.Windows.Forms
                     newIndex = InvalidIndex;
                 }
 
-                this.ColorIndex = newIndex;
+                ColorIndex = newIndex;
 
-                this.OnColorChanged(EventArgs.Empty);
+                OnColorChanged(EventArgs.Empty);
             }
         }
 

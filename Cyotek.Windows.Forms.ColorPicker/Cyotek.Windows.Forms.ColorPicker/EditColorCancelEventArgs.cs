@@ -9,8 +9,8 @@ namespace Cyotek.Windows.Forms
 
         public EditColorCancelEventArgs(Color color, int colorIndex)
         {
-            this.Color = color;
-            this.ColorIndex = colorIndex;
+            Color = color;
+            ColorIndex = colorIndex;
         }
 
         protected EditColorCancelEventArgs()

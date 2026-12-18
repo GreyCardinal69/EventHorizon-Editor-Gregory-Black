@@ -13,9 +13,11 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace GameDatabase
@@ -47,8 +49,8 @@ namespace GameDatabase
         internal static MainWindow MainInstance;
         internal SerializableItem _copiedData;
         internal bool _isTryingToCopy;
-        internal static string FontInstance;   
- 
+        internal static string FontInstance;
+
 
         private void ApplyTheme(DBESettings.Theme theme, DBESettings settings)
         {
@@ -217,8 +219,8 @@ namespace GameDatabase
 
         private void DatabaseTreeView_MouseUp(object sender, MouseEventArgs e)
         {
-            this.EditButton.Enabled = true;
-            this.EditButton.ForeColor = MainWindow.FontColor;
+            EditButton.Enabled = true;
+            EditButton.ForeColor = MainWindow.FontColor;
 
             if (e.Button == MouseButtons.Right)
             {
@@ -339,8 +341,8 @@ namespace GameDatabase
 
         private void DatabaseTreeView_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            this.EditButton.Enabled = true;
-            this.EditButton.ForeColor = MainWindow.FontColor;
+            EditButton.Enabled = true;
+            EditButton.ForeColor = MainWindow.FontColor;
 
             EditButton_Click(sender, e);
         }
@@ -349,8 +351,8 @@ namespace GameDatabase
 
         private void EditButton_Click(object sender, EventArgs e)
         {
-            this.EditButton.Enabled = true;
-            this.EditButton.ForeColor = MainWindow.FontColor;
+            EditButton.Enabled = true;
+            EditButton.ForeColor = MainWindow.FontColor;
 
             object item = GetItem();
             if (item == null)
@@ -453,6 +455,17 @@ namespace GameDatabase
             if (string.IsNullOrWhiteSpace(_lastDatabasePath))
                 return;
 
+            if (this.DBESettings.CompileWithHeavyDuty)
+            {
+                NameForm dialog = new NameForm();
+                if (dialog.ShowDialog() != DialogResult.OK || string.IsNullOrWhiteSpace(dialog.Name))
+                    return;
+
+                RunCommandInAppDirectory($".\\eh_compiler.exe --major 1 --minor 7 --output {dialog.Name}");
+                MessageBox.Show($"MOD COMPILED, check for \"{dialog.Name}\" in the DBE directory");
+                return;
+            }
+
             try
             {
                 if (!ModBuilder.TryReadSignature(_lastDatabasePath, out string name, out string guid))
@@ -475,12 +488,47 @@ namespace GameDatabase
                 ModBuilder builder = ModBuilder.Create(_lastDatabasePath,
                     _database.DatabaseSettings.DatabaseVersion.Value,
                     _database.DatabaseSettings.DatabaseVersionMinor.Value);
+
                 builder.Build((FileStream)saveFileDialog.OpenFile());
             }
             catch (Exception exception)
             {
                 MessageBox.Show(exception.Message);
             }
+        }
+
+        static void RunCommandInAppDirectory(string command)
+        {
+            bool isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = isWindows ? "cmd.exe" : "/bin/bash",
+
+                // /c tells cmd to run the command and exit; -c does the same for bash
+                // Escaping quotes ensures paths or arguments with spaces don't break
+                Arguments = isWindows ? $"/c \"{command}\"" : $"-c \"{command.Replace("\"", "\\\"")}\"",
+
+                // Sets the execution path to the exact folder where your app's executable lives
+                WorkingDirectory = AppContext.BaseDirectory,
+
+                // Set to true to capture output in C# instead of printing directly to the console
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+
+            using var process = Process.Start(startInfo);
+            if (process == null) return;
+
+            string output = process.StandardOutput.ReadToEnd();
+            string error = process.StandardError.ReadToEnd();
+
+            process.WaitForExit();
+
+            if (!string.IsNullOrEmpty(output)) Console.WriteLine(output);
+            if (!string.IsNullOrEmpty(error)) Console.Error.WriteLine(error);
         }
 
         private SerializableItem _selectedItem;

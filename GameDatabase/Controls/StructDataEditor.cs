@@ -87,7 +87,7 @@ namespace GameDatabase
         public StructDataEditor()
         {
             InitializeComponent();
-            this.tableLayoutPanel.SetDoubleBuffered(true);
+            tableLayoutPanel.SetDoubleBuffered(true);
         }
 
         private void Cleanup()

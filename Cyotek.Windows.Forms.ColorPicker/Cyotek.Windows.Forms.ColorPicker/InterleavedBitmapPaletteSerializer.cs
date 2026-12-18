@@ -78,7 +78,7 @@ namespace Cyotek.Windows.Forms
                 imageHeaderData = new byte[4];
 
                 stream.Read(formHeaderData, 0, formHeaderData.Length);
-                this.ReadInt32(stream);
+                ReadInt32(stream);
                 stream.Read(imageHeaderData, 0, imageHeaderData.Length);
 
                 formHeader = Encoding.ASCII.GetString(formHeaderData);
@@ -123,7 +123,7 @@ namespace Cyotek.Windows.Forms
             // the next value is the size of all the data in the FORM chunk
             // We don't actually need this value, but we have to read it
             // regardless to advance the stream
-            this.ReadInt32(stream);
+            ReadInt32(stream);
 
             // read either the PBM or ILBM header that identifies this document as an image file
             stream.Read(buffer, 0, buffer.Length);
@@ -137,7 +137,7 @@ namespace Cyotek.Windows.Forms
             {
                 int chunkLength;
 
-                chunkLength = this.ReadInt32(stream);
+                chunkLength = ReadInt32(stream);
 
                 if (Encoding.ASCII.GetString(buffer) != "CMAP")
                 {

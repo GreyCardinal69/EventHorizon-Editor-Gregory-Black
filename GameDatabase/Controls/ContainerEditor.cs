@@ -41,7 +41,7 @@ namespace GameDatabase.Controls
         public ContainerEditor()
         {
             InitializeComponent();
-            this.tableLayoutOuterPanel.SetDoubleBuffered(true);
+            tableLayoutOuterPanel.SetDoubleBuffered(true);
             this.SetDoubleBuffered(true);
         }
 

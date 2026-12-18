@@ -27,8 +27,8 @@ namespace EditorDatabase.DataModel
 
         public VisualEffectElement(VisualEffectElementSerializable serializable, Database database)
         {
-            this.Offset = serializable.Offset;
-            this.Rotation = new NumericValue<float>(serializable.Rotation, 0f, 360f);
+            Offset = serializable.Offset;
+            Rotation = new NumericValue<float>(serializable.Rotation, 0f, 360f);
             Type = serializable.Type;
             Image = serializable.Image;
             ColorMode = serializable.ColorMode;
@@ -63,8 +63,8 @@ namespace EditorDatabase.DataModel
             serializable.Loop = Loop;
             serializable.Inverse = Inverse;
             serializable.UseRealTime = UseRealTime;
-            serializable.Offset = this.Offset;
-            serializable.Rotation = this.Rotation.Value;
+            serializable.Offset = Offset;
+            serializable.Rotation = Rotation.Value;
             OnDataSerialized(ref serializable);
             return serializable;
         }

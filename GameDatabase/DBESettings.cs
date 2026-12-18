@@ -18,5 +18,7 @@
         public int FontIndex;
         public string[] Fonts;
         public Theme[] Themes;
+        public bool AddStartingVelocityModifier;
+        public bool CompileWithHeavyDuty;
     }
 }

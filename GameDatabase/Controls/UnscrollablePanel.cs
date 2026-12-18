@@ -7,19 +7,19 @@ namespace GameDatabase
     {
         protected override Point ScrollToControl(Control activeControl)
         {
-            return this.AutoScrollPosition;
+            return AutoScrollPosition;
         }
 
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            SuspendLayout();
             // 
             // UnscrollablePanel
             // 
-            this.BackColor = MainWindow.BackgroundColor;
-            this.Font = new System.Drawing.Font(MainWindow.FontInstance, 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            this.ForeColor = MainWindow.FontColor;
-            this.ResumeLayout(false);
+            BackColor = MainWindow.BackgroundColor;
+            Font = new System.Drawing.Font(MainWindow.FontInstance, 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            ForeColor = MainWindow.FontColor;
+            ResumeLayout(false);
         }
     }
 }

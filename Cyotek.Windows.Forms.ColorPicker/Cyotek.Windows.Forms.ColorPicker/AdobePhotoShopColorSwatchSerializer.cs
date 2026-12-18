@@ -100,7 +100,7 @@ namespace Cyotek.Windows.Forms
             }
 
             // read the version, which occupies two bytes
-            version = (AdobePhotoshopColorSwatchFileVersion)this.ReadInt16(stream);
+            version = (AdobePhotoshopColorSwatchFileVersion)ReadInt16(stream);
 
             if (version != AdobePhotoshopColorSwatchFileVersion.Version1 && version != AdobePhotoshopColorSwatchFileVersion.Version2)
             {
@@ -113,13 +113,13 @@ namespace Cyotek.Windows.Forms
             // but we can't support them all anyway
             // I noticed some files no longer include a version 1 palette
 
-            results = this.ReadPalette(stream, version);
+            results = ReadPalette(stream, version);
             if (version == AdobePhotoshopColorSwatchFileVersion.Version1)
             {
-                version = (AdobePhotoshopColorSwatchFileVersion)this.ReadInt16(stream);
+                version = (AdobePhotoshopColorSwatchFileVersion)ReadInt16(stream);
                 if (version == AdobePhotoshopColorSwatchFileVersion.Version2)
                 {
-                    results = this.ReadPalette(stream, version);
+                    results = ReadPalette(stream, version);
                 }
             }
 
@@ -133,17 +133,17 @@ namespace Cyotek.Windows.Forms
         /// <param name="palette">The <see cref="ColorCollection" /> to serialize.</param>
         public override void Serialize(Stream stream, ColorCollection palette)
         {
-            this.Serialize(stream, palette, AdobePhotoshopColorSwatchColorSpace.Rgb);
+            Serialize(stream, palette, AdobePhotoshopColorSwatchColorSpace.Rgb);
         }
 
         public void Serialize(Stream stream, ColorCollection palette, AdobePhotoshopColorSwatchColorSpace colorSpace)
         {
-            this.Serialize(stream, palette, AdobePhotoshopColorSwatchFileVersion.Version2, colorSpace);
+            Serialize(stream, palette, AdobePhotoshopColorSwatchFileVersion.Version2, colorSpace);
         }
 
         public void Serialize(Stream stream, ColorCollection palette, AdobePhotoshopColorSwatchFileVersion version)
         {
-            this.Serialize(stream, palette, version, AdobePhotoshopColorSwatchColorSpace.Rgb);
+            Serialize(stream, palette, version, AdobePhotoshopColorSwatchColorSpace.Rgb);
         }
 
         public void Serialize(Stream stream, ColorCollection palette, AdobePhotoshopColorSwatchFileVersion version, AdobePhotoshopColorSwatchColorSpace colorSpace)
@@ -160,9 +160,9 @@ namespace Cyotek.Windows.Forms
 
             if (version == AdobePhotoshopColorSwatchFileVersion.Version2)
             {
-                this.WritePalette(stream, palette, AdobePhotoshopColorSwatchFileVersion.Version1, colorSpace);
+                WritePalette(stream, palette, AdobePhotoshopColorSwatchFileVersion.Version1, colorSpace);
             }
-            this.WritePalette(stream, palette, version, colorSpace);
+            WritePalette(stream, palette, version, colorSpace);
         }
 
         protected virtual ColorCollection ReadPalette(Stream stream, AdobePhotoshopColorSwatchFileVersion version)
@@ -173,7 +173,7 @@ namespace Cyotek.Windows.Forms
             results = new ColorCollection();
 
             // read the number of colors, which also occupies two bytes
-            colorCount = this.ReadInt16(stream);
+            colorCount = ReadInt16(stream);
 
             for (int i = 0; i < colorCount; i++)
             {
@@ -184,20 +184,20 @@ namespace Cyotek.Windows.Forms
                 string name;
 
                 // again, two bytes for the color space
-                colorSpace = (AdobePhotoshopColorSwatchColorSpace)this.ReadInt16(stream);
+                colorSpace = (AdobePhotoshopColorSwatchColorSpace)ReadInt16(stream);
 
-                value1 = this.ReadInt16(stream);
-                value2 = this.ReadInt16(stream);
-                value3 = this.ReadInt16(stream);
-                this.ReadInt16(stream); // only CMYK supports this field. As we can't handle CMYK colors, we read the value to advance the stream but don't do anything with it
+                value1 = ReadInt16(stream);
+                value2 = ReadInt16(stream);
+                value3 = ReadInt16(stream);
+                ReadInt16(stream); // only CMYK supports this field. As we can't handle CMYK colors, we read the value to advance the stream but don't do anything with it
 
                 if (version == AdobePhotoshopColorSwatchFileVersion.Version2)
                 {
                     int length;
 
                     // need to read the name even though currently our colour collection doesn't support names
-                    length = this.ReadInt32(stream);
-                    name = this.ReadString(stream, length);
+                    length = ReadInt32(stream);
+                    name = ReadString(stream, length);
                 }
                 else
                 {
@@ -265,8 +265,8 @@ namespace Cyotek.Windows.Forms
         {
             int swatchIndex;
 
-            this.WriteInt16(stream, (short)version);
-            this.WriteInt16(stream, (short)palette.Count);
+            WriteInt16(stream, (short)version);
+            WriteInt16(stream, (short)palette.Count);
 
             swatchIndex = 0;
 
@@ -312,11 +312,11 @@ namespace Cyotek.Windows.Forms
                         throw new InvalidOperationException("Color space not supported.");
                 }
 
-                this.WriteInt16(stream, (short)colorSpace);
-                this.WriteInt16(stream, value1);
-                this.WriteInt16(stream, value2);
-                this.WriteInt16(stream, value3);
-                this.WriteInt16(stream, value4);
+                WriteInt16(stream, (short)colorSpace);
+                WriteInt16(stream, value1);
+                WriteInt16(stream, value2);
+                WriteInt16(stream, value3);
+                WriteInt16(stream, value4);
 
                 if (version == AdobePhotoshopColorSwatchFileVersion.Version2)
                 {
@@ -332,8 +332,8 @@ namespace Cyotek.Windows.Forms
                     name = color.IsNamedColor ? color.Name : string.Format("Swatch {0}", swatchIndex);
 #endif
 
-                    this.WriteInt32(stream, name.Length);
-                    this.WriteString(stream, name);
+                    WriteInt32(stream, name.Length);
+                    WriteString(stream, name);
                 }
             }
         }
