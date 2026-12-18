@@ -10,8 +10,8 @@ namespace System.Windows.Forms
         {
             InitializeComponent();
 
-            this.RenderMode = ToolStripRenderMode.Professional;
-            this.Renderer = new ToolStripProfessionalRenderer(new CustomStatusStripColorTable());
+            RenderMode = ToolStripRenderMode.Professional;
+            Renderer = new ToolStripProfessionalRenderer(new CustomStatusStripColorTable());
         }
         #endregion
 
@@ -27,7 +27,7 @@ namespace System.Windows.Forms
             set
             {
                 Properties.Settings.Default.StatusStripForeColor = value;
-                this.ForeColor = value;
+                ForeColor = value;
             }
         }
 

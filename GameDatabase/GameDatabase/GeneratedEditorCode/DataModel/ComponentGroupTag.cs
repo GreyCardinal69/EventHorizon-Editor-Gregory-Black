@@ -20,8 +20,8 @@ namespace EditorDatabase.DataModel
         {
             try
             {
-                this.Id = new ItemId<ComponentGroupTag>(serializable.Id, serializable.FileName);
-                this.MaxInstallableComponents = new NumericValue<int>(serializable.MaxInstallableComponents, 1, int.MaxValue);
+                Id = new ItemId<ComponentGroupTag>(serializable.Id, serializable.FileName);
+                MaxInstallableComponents = new NumericValue<int>(serializable.MaxInstallableComponents, 1, int.MaxValue);
             }
             catch (DatabaseException inner)
             {
@@ -41,7 +41,7 @@ namespace EditorDatabase.DataModel
 
         public void Save(ComponentGroupTagSerializable serializable)
         {
-            serializable.MaxInstallableComponents = this.MaxInstallableComponents.Value;
+            serializable.MaxInstallableComponents = MaxInstallableComponents.Value;
         }
 
         public static ComponentGroupTag DefaultValue { get; private set; }

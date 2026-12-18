@@ -43,7 +43,7 @@ namespace EditorDatabase.DataModel
             CanBeDisarmed = serializable.CanBeDisarmed;
             FriendlyFire = serializable.FriendlyFire;
             AiBulletBehavior = serializable.AiBulletBehavior;
-            this.DetonateWhenDestroyed = serializable.DetonateWhenDestroyed;
+            DetonateWhenDestroyed = serializable.DetonateWhenDestroyed;
             OnDataDeserialized(serializable, database);
         }
 
@@ -60,7 +60,7 @@ namespace EditorDatabase.DataModel
             serializable.Weight = Weight.Value;
             serializable.HitPoints = HitPoints.Value;
             serializable.Color = Helpers.ColorToString(Color);
-            serializable.DetonateWhenDestroyed = this.DetonateWhenDestroyed;
+            serializable.DetonateWhenDestroyed = DetonateWhenDestroyed;
             serializable.BulletPrefab = BulletPrefab.Value;
             serializable.EnergyCost = EnergyCost.Value;
             serializable.CanBeDisarmed = CanBeDisarmed;

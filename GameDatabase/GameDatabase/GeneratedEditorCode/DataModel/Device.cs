@@ -27,7 +27,7 @@ namespace EditorDatabase.DataModel
         {
             try
             {
-                this.Power = new NumericValue<float>(serializable.Power, -3.402823E+38f, 3.402823E+38f);
+                Power = new NumericValue<float>(serializable.Power, -3.402823E+38f, 3.402823E+38f);
                 Id = new ItemId<Device>(serializable.Id, serializable.FileName);
                 DeviceClass = serializable.DeviceClass;
                 EnergyConsumption = new NumericValue<float>(serializable.EnergyConsumption, 0f, 1E+09f);
@@ -46,18 +46,18 @@ namespace EditorDatabase.DataModel
                 ObjectPrefab = serializable.ObjectPrefab;
                 Prefab = database.GetGameObjectPrefabId(serializable.Prefab);
                 ControlButtonIcon = serializable.ControlButtonIcon;
-                this.AmmunitionId = database.GetAmmunitionId(serializable.AmmunitionId);
+                AmmunitionId = database.GetAmmunitionId(serializable.AmmunitionId);
             }
             catch (DatabaseException e)
             {
-                throw new DatabaseException(this.GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
+                throw new DatabaseException(GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
             }
             OnDataDeserialized(serializable, database);
         }
 
         public void Save(DeviceSerializable serializable)
         {
-            serializable.AmmunitionId = this.AmmunitionId.Value;
+            serializable.AmmunitionId = AmmunitionId.Value;
             serializable.DeviceClass = DeviceClass;
             serializable.EnergyConsumption = EnergyConsumption.Value;
             serializable.PassiveEnergyConsumption = PassiveEnergyConsumption.Value;

@@ -57,36 +57,36 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorEditorChanged
         {
-            add { this.Events.AddHandler(_eventColorEditorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorEditorChanged, value); }
+            add { Events.AddHandler(_eventColorEditorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorEditorChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ColorGridChanged
         {
-            add { this.Events.AddHandler(_eventColorGridChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorGridChanged, value); }
+            add { Events.AddHandler(_eventColorGridChanged, value); }
+            remove { Events.RemoveHandler(_eventColorGridChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ColorWheelChanged
         {
-            add { this.Events.AddHandler(_eventColorWheelChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorWheelChanged, value); }
+            add { Events.AddHandler(_eventColorWheelChanged, value); }
+            remove { Events.RemoveHandler(_eventColorWheelChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler LightnessColorSliderChanged
         {
-            add { this.Events.AddHandler(_eventLightnessColorSliderChanged, value); }
-            remove { this.Events.RemoveHandler(_eventLightnessColorSliderChanged, value); }
+            add { Events.AddHandler(_eventLightnessColorSliderChanged, value); }
+            remove { Events.RemoveHandler(_eventLightnessColorSliderChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ScreenColorPickerChanged
         {
-            add { this.Events.AddHandler(_eventScreenColorPickerChanged, value); }
-            remove { this.Events.RemoveHandler(_eventScreenColorPickerChanged, value); }
+            add { Events.AddHandler(_eventScreenColorPickerChanged, value); }
+            remove { Events.RemoveHandler(_eventScreenColorPickerChanged, value); }
         }
 
         #endregion
@@ -103,11 +103,11 @@ namespace Cyotek.Windows.Forms
             get { return _colorEditor; }
             set
             {
-                if (this.ColorEditor != value)
+                if (ColorEditor != value)
                 {
                     _colorEditor = value;
 
-                    this.OnColorEditorChanged(EventArgs.Empty);
+                    OnColorEditorChanged(EventArgs.Empty);
                 }
             }
         }
@@ -122,11 +122,11 @@ namespace Cyotek.Windows.Forms
             get { return _grid; }
             set
             {
-                if (this.ColorGrid != value)
+                if (ColorGrid != value)
                 {
                     _grid = value;
 
-                    this.OnColorGridChanged(EventArgs.Empty);
+                    OnColorGridChanged(EventArgs.Empty);
                 }
             }
         }
@@ -141,11 +141,11 @@ namespace Cyotek.Windows.Forms
             get { return _wheel; }
             set
             {
-                if (this.ColorWheel != value)
+                if (ColorWheel != value)
                 {
                     _wheel = value;
 
-                    this.OnColorWheelChanged(EventArgs.Empty);
+                    OnColorWheelChanged(EventArgs.Empty);
                 }
             }
         }
@@ -161,12 +161,12 @@ namespace Cyotek.Windows.Forms
             get { return _hslColor; }
             set
             {
-                if (this.HslColor != value)
+                if (HslColor != value)
                 {
                     _hslColor = value;
                     _color = value.ToRgbColor();
 
-                    this.OnColorChanged(EventArgs.Empty);
+                    OnColorChanged(EventArgs.Empty);
                 }
             }
         }
@@ -181,11 +181,11 @@ namespace Cyotek.Windows.Forms
             get { return _lightnessColorSlider; }
             set
             {
-                if (this.LightnessColorSlider != value)
+                if (LightnessColorSlider != value)
                 {
                     _lightnessColorSlider = value;
 
-                    this.OnLightnessColorSliderChanged(EventArgs.Empty);
+                    OnLightnessColorSliderChanged(EventArgs.Empty);
                 }
             }
         }
@@ -200,11 +200,11 @@ namespace Cyotek.Windows.Forms
             get { return _screenColorPicker; }
             set
             {
-                if (this.ScreenColorPicker != value)
+                if (ScreenColorPicker != value)
                 {
                     _screenColorPicker = value;
 
-                    this.OnScreenColorPickerChanged(EventArgs.Empty);
+                    OnScreenColorPickerChanged(EventArgs.Empty);
                 }
             }
         }
@@ -225,7 +225,7 @@ namespace Cyotek.Windows.Forms
         /// <param name="control">The <see cref="IColorEditor"/> to bind to.</param>
         protected virtual void BindEvents(IColorEditor control)
         {
-            control.ColorChanged += this.ColorChangedHandler;
+            control.ColorChanged += ColorChangedHandler;
         }
 
         /// <summary>
@@ -236,9 +236,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.Synchronize(this);
+            Synchronize(this);
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -251,12 +251,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.ColorEditor != null)
+            if (ColorEditor != null)
             {
-                this.BindEvents(this.ColorEditor);
+                BindEvents(ColorEditor);
             }
 
-            handler = (EventHandler)this.Events[_eventColorEditorChanged];
+            handler = (EventHandler)Events[_eventColorEditorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -269,12 +269,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.ColorGrid != null)
+            if (ColorGrid != null)
             {
-                this.BindEvents(this.ColorGrid);
+                BindEvents(ColorGrid);
             }
 
-            handler = (EventHandler)this.Events[_eventColorGridChanged];
+            handler = (EventHandler)Events[_eventColorGridChanged];
 
             handler?.Invoke(this, e);
         }
@@ -287,12 +287,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.ColorWheel != null)
+            if (ColorWheel != null)
             {
-                this.BindEvents(this.ColorWheel);
+                BindEvents(ColorWheel);
             }
 
-            handler = (EventHandler)this.Events[_eventColorWheelChanged];
+            handler = (EventHandler)Events[_eventColorWheelChanged];
 
             handler?.Invoke(this, e);
         }
@@ -305,12 +305,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.LightnessColorSlider != null)
+            if (LightnessColorSlider != null)
             {
-                this.BindEvents(this.LightnessColorSlider);
+                BindEvents(LightnessColorSlider);
             }
 
-            handler = (EventHandler)this.Events[_eventLightnessColorSliderChanged];
+            handler = (EventHandler)Events[_eventLightnessColorSliderChanged];
 
             handler?.Invoke(this, e);
         }
@@ -323,12 +323,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (this.ScreenColorPicker != null)
+            if (ScreenColorPicker != null)
             {
-                this.BindEvents(this.ScreenColorPicker);
+                BindEvents(ScreenColorPicker);
             }
 
-            handler = (EventHandler)this.Events[_eventScreenColorPickerChanged];
+            handler = (EventHandler)Events[_eventScreenColorPickerChanged];
 
             handler?.Invoke(this, e);
         }
@@ -352,20 +352,20 @@ namespace Cyotek.Windows.Forms
         /// <param name="sender">The <see cref="IColorEditor"/> triggering the update.</param>
         protected virtual void Synchronize(IColorEditor sender)
         {
-            if (!this.LockUpdates)
+            if (!LockUpdates)
             {
                 try
                 {
-                    this.LockUpdates = true;
-                    this.SetColor(this.ColorGrid, sender);
-                    this.SetColor(this.ColorWheel, sender);
-                    this.SetColor(this.ScreenColorPicker, sender);
-                    this.SetColor(this.ColorEditor, sender);
-                    this.SetColor(this.LightnessColorSlider, sender);
+                    LockUpdates = true;
+                    SetColor(ColorGrid, sender);
+                    SetColor(ColorWheel, sender);
+                    SetColor(ScreenColorPicker, sender);
+                    SetColor(ColorEditor, sender);
+                    SetColor(LightnessColorSlider, sender);
                 }
                 finally
                 {
-                    this.LockUpdates = false;
+                    LockUpdates = false;
                 }
             }
         }
@@ -377,16 +377,16 @@ namespace Cyotek.Windows.Forms
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         private void ColorChangedHandler(object sender, EventArgs e)
         {
-            if (!this.LockUpdates)
+            if (!LockUpdates)
             {
                 IColorEditor source;
 
                 source = (IColorEditor)sender;
 
-                this.LockUpdates = true;
-                this.Color = source.Color;
-                this.LockUpdates = false;
-                this.Synchronize(source);
+                LockUpdates = true;
+                Color = source.Color;
+                LockUpdates = false;
+                Synchronize(source);
             }
         }
 
@@ -397,8 +397,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         /// <summary>
@@ -417,7 +417,7 @@ namespace Cyotek.Windows.Forms
                     _color = value;
                     _hslColor = new HslColor(value);
 
-                    this.OnColorChanged(EventArgs.Empty);
+                    OnColorChanged(EventArgs.Empty);
                 }
             }
         }

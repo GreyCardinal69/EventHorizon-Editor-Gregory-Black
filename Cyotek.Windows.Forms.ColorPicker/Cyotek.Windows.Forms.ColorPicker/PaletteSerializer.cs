@@ -322,7 +322,7 @@ namespace Cyotek.Windows.Forms
 
             using (Stream stream = File.OpenRead(fileName))
             {
-                return this.Deserialize(stream);
+                return Deserialize(stream);
             }
         }
 
@@ -342,7 +342,7 @@ namespace Cyotek.Windows.Forms
         {
             using (Stream stream = File.Create(fileName))
             {
-                this.Serialize(stream, palette);
+                Serialize(stream, palette);
             }
         }
 
@@ -425,7 +425,7 @@ namespace Cyotek.Windows.Forms
         /// <returns><c>true</c> if this instance can read palette data from the specified stream; otherwise, <c>false</c>.</returns>
         bool IPaletteSerializer.CanReadFrom(Stream stream)
         {
-            return this.CanReadFrom(stream);
+            return CanReadFrom(stream);
         }
 
         /// <summary>
@@ -435,7 +435,7 @@ namespace Cyotek.Windows.Forms
         /// <returns>The <see cref="ColorCollection" /> being deserialized.</returns>
         ColorCollection IPaletteSerializer.Deserialize(Stream stream)
         {
-            return this.Deserialize(stream);
+            return Deserialize(stream);
         }
 
         /// <summary>
@@ -445,7 +445,7 @@ namespace Cyotek.Windows.Forms
         /// <param name="palette">The <see cref="ColorCollection" /> to serialize.</param>
         void IPaletteSerializer.Serialize(Stream stream, ColorCollection palette)
         {
-            this.Serialize(stream, palette);
+            Serialize(stream, palette);
         }
 
         /// <summary>
@@ -476,7 +476,7 @@ namespace Cyotek.Windows.Forms
         /// <value><c>true</c> if palettes can be read using this serializer; otherwise, <c>false</c>.</value>
         bool IPaletteSerializer.CanRead
         {
-            get { return this.CanRead; }
+            get { return CanRead; }
         }
 
         /// <summary>
@@ -485,7 +485,7 @@ namespace Cyotek.Windows.Forms
         /// <value><c>true</c> if palettes can be written using this serializer; otherwise, <c>false</c>.</value>
         bool IPaletteSerializer.CanWrite
         {
-            get { return this.CanWrite; }
+            get { return CanWrite; }
         }
 
         /// <summary>
@@ -494,7 +494,7 @@ namespace Cyotek.Windows.Forms
         /// <value>The default extension for files generated with this palette format.</value>
         string IPaletteSerializer.DefaultExtension
         {
-            get { return this.DefaultExtension; }
+            get { return DefaultExtension; }
         }
 
         /// <summary>
@@ -503,7 +503,7 @@ namespace Cyotek.Windows.Forms
         /// <value>The descriptive name of the palette format.</value>
         string IPaletteSerializer.Name
         {
-            get { return this.Name; }
+            get { return Name; }
         }
 
         #endregion

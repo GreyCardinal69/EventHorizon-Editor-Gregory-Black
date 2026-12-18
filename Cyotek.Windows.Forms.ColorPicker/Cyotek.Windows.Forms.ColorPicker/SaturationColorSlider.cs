@@ -33,8 +33,8 @@ namespace Cyotek.Windows.Forms
 
         public SaturationColorSlider()
         {
-            this.BarStyle = ColorBarStyle.TwoColor;
-            this.Color = Color.Black;
+            BarStyle = ColorBarStyle.TwoColor;
+            Color = Color.Black;
         }
 
         #endregion
@@ -44,8 +44,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         #endregion
@@ -67,11 +67,11 @@ namespace Cyotek.Windows.Forms
             get { return _color; }
             set
             {
-                if (this.Color != value)
+                if (Color != value)
                 {
                     _color = value;
 
-                    this.OnColorChanged(EventArgs.Empty);
+                    OnColorChanged(EventArgs.Empty);
                 }
             }
         }
@@ -130,13 +130,13 @@ namespace Cyotek.Windows.Forms
         {
             HslColor color;
 
-            color = new HslColor(this.Color);
+            color = new HslColor(Color);
 
             color.S = 0;
-            this.Color1 = color.ToRgbColor();
+            Color1 = color.ToRgbColor();
 
             color.S = 1;
-            this.Color2 = color.ToRgbColor();
+            Color2 = color.ToRgbColor();
         }
 
         /// <summary>
@@ -147,10 +147,10 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.CreateScale();
-            this.Invalidate();
+            CreateScale();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }

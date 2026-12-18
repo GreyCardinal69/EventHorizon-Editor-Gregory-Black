@@ -26,7 +26,7 @@ namespace EditorDatabase.DataModel
 
         public NodeAction(NodeActionSerializable serializable, Database database)
         {
-            this.TargetNode = new NumericValue<int>(serializable.TargetNode, 1, 999999);
+            TargetNode = new NumericValue<int>(serializable.TargetNode, 1, 999999);
             Requirement.Value = DataModel.Requirement.Create(serializable.Requirement, database);
             ButtonText = serializable.ButtonText;
             OnDataDeserialized(serializable, database);

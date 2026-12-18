@@ -18,9 +18,9 @@ namespace Cyotek.Windows.Forms
 
         public HueColorSlider()
         {
-            this.BarStyle = ColorBarStyle.Custom;
-            this.Maximum = 359;
-            this.CustomColors = new ColorCollection(Enumerable.Range(0, 359).Select(h => new HslColor(h, 1, 0.5).ToRgbColor()));
+            BarStyle = ColorBarStyle.Custom;
+            Maximum = 359;
+            CustomColors = new ColorCollection(Enumerable.Range(0, 359).Select(h => new HslColor(h, 1, 0.5).ToRgbColor()));
         }
 
         #endregion

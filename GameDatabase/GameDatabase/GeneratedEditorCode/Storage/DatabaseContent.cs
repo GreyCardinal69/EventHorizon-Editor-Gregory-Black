@@ -28,7 +28,7 @@ namespace EditorDatabase.Storage
 
         public void Save(IDataStorage storage, IJsonSerializer jsonSerializer)
         {
-            foreach (ComponentGroupTagSerializable item in this._componentGroupTagMap.Values)
+            foreach (ComponentGroupTagSerializable item in _componentGroupTagMap.Values)
                 storage.SaveJson(item.FileName, jsonSerializer.ToJson<ComponentGroupTagSerializable>(item));
             foreach (BehaviorTreeSerializable item in _behaviorTreeMap.Values)
                 storage.SaveJson(item.FileName, jsonSerializer.ToJson(item));
@@ -365,7 +365,7 @@ namespace EditorDatabase.Storage
             }
             else if (type == ItemType.ComponentGroupTag)
             {
-                if (this._componentGroupTagMap.ContainsKey(item.Id))
+                if (_componentGroupTagMap.ContainsKey(item.Id))
                 {
                     throw new DatabaseException(string.Concat(new string[]
                     {
@@ -376,9 +376,9 @@ namespace EditorDatabase.Storage
                         ")"
                     }));
                 }
-                ComponentGroupTagSerializable componentGroupTagSerializable = this._serializer.FromJson<ComponentGroupTagSerializable>(content);
+                ComponentGroupTagSerializable componentGroupTagSerializable = _serializer.FromJson<ComponentGroupTagSerializable>(content);
                 componentGroupTagSerializable.FileName = name;
-                this._componentGroupTagMap.Add(componentGroupTagSerializable.Id, componentGroupTagSerializable);
+                _componentGroupTagMap.Add(componentGroupTagSerializable.Id, componentGroupTagSerializable);
                 return;
             }
             else if (type == ItemType.GameObjectPrefab)

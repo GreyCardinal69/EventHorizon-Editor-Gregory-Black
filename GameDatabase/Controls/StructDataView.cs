@@ -33,7 +33,7 @@ namespace GameDatabase.Controls
         public StructDataView()
         {
             InitializeComponent();
-            this.tableLayoutPanel.SetDoubleBuffered(true);
+            tableLayoutPanel.SetDoubleBuffered(true);
             this.SetDoubleBuffered(true);
         }
 
@@ -90,7 +90,7 @@ namespace GameDatabase.Controls
             Type valueType = value.GetType();
             if (valueType.IsEnum)
             {
-                if ((int)value == default(int))
+                if ((int)value == default)
                     return null;
 
                 return CreateLabel(value.ToString(), 1, rowId);

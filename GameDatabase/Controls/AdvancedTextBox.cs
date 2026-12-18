@@ -40,11 +40,11 @@ namespace GameDatabase.Controls
             if (m.Msg == WM_NCPAINT && BorderColor != Color.Transparent &&
                 BorderStyle == System.Windows.Forms.BorderStyle.Fixed3D)
             {
-                IntPtr hdc = GetWindowDC(this.Handle);
+                IntPtr hdc = GetWindowDC(Handle);
                 using (Graphics g = Graphics.FromHdcInternal(hdc))
                 using (Pen p = new Pen(BorderColor))
                     g.DrawRectangle(p, new Rectangle(0, 0, Width - 1, Height - 1));
-                ReleaseDC(this.Handle, hdc);
+                ReleaseDC(Handle, hdc);
             }
         }
 

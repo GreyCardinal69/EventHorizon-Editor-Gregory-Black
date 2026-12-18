@@ -274,7 +274,7 @@ namespace EditorDatabase
         {
             if (type == typeof(ComponentGroupTag))
             {
-                return from item in this._content.ComponentGroupTagList
+                return from item in _content.ComponentGroupTagList
                        select new ItemId<ComponentGroupTag>(item);
             }
             if (type == typeof(WeaponSlots)) return _content.WeaponSlotsList.Select(item => new ItemId<WeaponSlots>(item));
@@ -457,16 +457,16 @@ namespace EditorDatabase
 
         public ItemId<ComponentGroupTag> GetComponentGroupTagId(int id)
         {
-            return new ItemId<ComponentGroupTag>(this._content.GetComponentGroupTag(id));
+            return new ItemId<ComponentGroupTag>(_content.GetComponentGroupTag(id));
         }
 
         public ComponentGroupTag GetComponentGroupTag(int id)
         {
             ComponentGroupTag componentGroupTag;
-            if (!this._componentGroupTagMap.TryGetValue(id, out componentGroupTag))
+            if (!_componentGroupTagMap.TryGetValue(id, out componentGroupTag))
             {
-                componentGroupTag = ComponentGroupTag.Create(this._content.GetComponentGroupTag(id), this);
-                this._componentGroupTagMap.Add(id, componentGroupTag);
+                componentGroupTag = ComponentGroupTag.Create(_content.GetComponentGroupTag(id), this);
+                _componentGroupTagMap.Add(id, componentGroupTag);
             }
             return componentGroupTag;
         }
@@ -984,7 +984,7 @@ namespace EditorDatabase
             _gameObjectPrefabMap.Clear();
             _behaviorTreeMap.Clear();
             _weaponSlotsMap.Clear();
-            this._componentGroupTagMap.Clear();
+            _componentGroupTagMap.Clear();
 
             _localizationSettings = null;
             _uiSettings = null;

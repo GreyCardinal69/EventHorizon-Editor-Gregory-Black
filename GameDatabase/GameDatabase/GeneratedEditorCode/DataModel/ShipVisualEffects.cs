@@ -21,18 +21,18 @@ namespace EditorDatabase.DataModel
 
         private ShipVisualEffects(ShipVisualEffectsSerializable serializable, Database database)
         {
-            this.LeaveWreck = serializable.LeaveWreck;
-            this.CustomExplosionEffect = database.GetVisualEffectId(serializable.CustomExplosionEffect);
-            this.CustomExplosionSound = serializable.CustomExplosionSound;
+            LeaveWreck = serializable.LeaveWreck;
+            CustomExplosionEffect = database.GetVisualEffectId(serializable.CustomExplosionEffect);
+            CustomExplosionSound = serializable.CustomExplosionSound;
         }
 
         public ShipVisualEffectsSerializable Serialize()
         {
             return new ShipVisualEffectsSerializable
             {
-                LeaveWreck = this.LeaveWreck,
-                CustomExplosionEffect = this.CustomExplosionEffect.Value,
-                CustomExplosionSound = this.CustomExplosionSound
+                LeaveWreck = LeaveWreck,
+                CustomExplosionEffect = CustomExplosionEffect.Value,
+                CustomExplosionSound = CustomExplosionSound
             };
         }
 

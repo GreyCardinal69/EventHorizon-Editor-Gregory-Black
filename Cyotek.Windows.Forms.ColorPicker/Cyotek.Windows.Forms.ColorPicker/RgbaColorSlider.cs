@@ -40,8 +40,8 @@ namespace Cyotek.Windows.Forms
         {
             base.BarStyle = ColorBarStyle.Custom;
             base.Maximum = 255;
-            this.Color = Color.Black;
-            this.CreateScale();
+            Color = Color.Black;
+            CreateScale();
         }
 
         #endregion
@@ -51,15 +51,15 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ChannelChanged
         {
-            add { this.Events.AddHandler(_eventChannelChanged, value); }
-            remove { this.Events.RemoveHandler(_eventChannelChanged, value); }
+            add { Events.AddHandler(_eventChannelChanged, value); }
+            remove { Events.RemoveHandler(_eventChannelChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         #endregion
@@ -81,11 +81,11 @@ namespace Cyotek.Windows.Forms
             get { return _channel; }
             set
             {
-                if (this.Channel != value)
+                if (Channel != value)
                 {
                     _channel = value;
 
-                    this.OnChannelChanged(EventArgs.Empty);
+                    OnChannelChanged(EventArgs.Empty);
                 }
             }
         }
@@ -97,11 +97,11 @@ namespace Cyotek.Windows.Forms
             get { return _color; }
             set
             {
-                if (this.Color != value)
+                if (Color != value)
                 {
                     _color = value;
 
-                    this.OnColorChanged(EventArgs.Empty);
+                    OnColorChanged(EventArgs.Empty);
                 }
             }
         }
@@ -163,8 +163,8 @@ namespace Cyotek.Windows.Forms
             RgbaChannel channel;
 
             custom = new ColorCollection();
-            color = this.Color;
-            channel = this.Channel;
+            color = Color;
+            channel = Channel;
 
             for (int i = 0; i < 254; i++)
             {
@@ -197,7 +197,7 @@ namespace Cyotek.Windows.Forms
                 custom.Add(Color.FromArgb(a, r, g, b));
             }
 
-            this.CustomColors = custom;
+            CustomColors = custom;
         }
 
         protected virtual Brush CreateTransparencyBrush()
@@ -233,10 +233,10 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.CreateScale();
-            this.Invalidate();
+            CreateScale();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventChannelChanged];
+            handler = (EventHandler)Events[_eventChannelChanged];
 
             handler?.Invoke(this, e);
         }
@@ -249,24 +249,24 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.CreateScale();
-            this.Invalidate();
+            CreateScale();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }
 
         protected override void PaintBar(PaintEventArgs e)
         {
-            if (this.Color.A != 255)
+            if (Color.A != 255)
             {
                 if (_cellBackgroundBrush == null)
                 {
-                    _cellBackgroundBrush = this.CreateTransparencyBrush();
+                    _cellBackgroundBrush = CreateTransparencyBrush();
                 }
 
-                e.Graphics.FillRectangle(_cellBackgroundBrush, this.BarBounds);
+                e.Graphics.FillRectangle(_cellBackgroundBrush, BarBounds);
             }
 
             base.PaintBar(e);

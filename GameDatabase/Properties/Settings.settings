@@ -17,5 +17,11 @@
     <Setting Name="Setting" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="ShipEditorHorizontalSplitter" Type="System.String" Scope="User">
+      <Value Profile="(Default)">272</Value>
+    </Setting>
+    <Setting Name="ShipEditorVerticalSplitter" Type="System.String" Scope="User">
+      <Value Profile="(Default)">364</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

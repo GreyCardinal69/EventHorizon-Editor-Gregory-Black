@@ -28,7 +28,7 @@ namespace EditorDatabase.DataModel
         {
             try
             {
-                this.VisualEffects.Value = ShipVisualEffects.Create(serializable.VisualEffects, database);
+                VisualEffects.Value = ShipVisualEffects.Create(serializable.VisualEffects, database);
                 CellsExpansions = serializable.CellsExpansions;
                 Id = new ItemId<Ship>(serializable.Id, serializable.FileName);
                 ShipType = serializable.ShipType;
@@ -50,16 +50,16 @@ namespace EditorDatabase.DataModel
             }
             catch (DatabaseException e)
             {
-                throw new DatabaseException(this.GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
+                throw new DatabaseException(GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
             }
             OnDataDeserialized(serializable, database);
         }
 
         public void Save(ShipSerializable serializable)
         {
-            ShipVisualEffects value2 = this.VisualEffects.Value;
+            ShipVisualEffects value2 = VisualEffects.Value;
             serializable.VisualEffects = (value2 != null) ? value2.Serialize() : null;
-            serializable.CellsExpansions = this.CellsExpansions;
+            serializable.CellsExpansions = CellsExpansions;
             serializable.ShipType = ShipType;
             serializable.ShipRarity = ShipRarity;
             serializable.SizeClass = SizeClass;

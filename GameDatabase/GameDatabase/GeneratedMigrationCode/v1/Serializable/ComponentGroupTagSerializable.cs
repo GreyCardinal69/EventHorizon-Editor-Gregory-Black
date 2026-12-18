@@ -9,7 +9,7 @@ namespace DatabaseMigration.v1.Serializable
 
         public ComponentGroupTagSerializable()
         {
-            this.ItemType = ItemType.ComponentGroupTag;
+            ItemType = ItemType.ComponentGroupTag;
             base.FileName = "ComponentGroupTag.json";
         }
 

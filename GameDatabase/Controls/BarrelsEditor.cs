@@ -9,7 +9,7 @@ namespace GameDatabase.Controls
         public BarrelsEditor(BarrelsCollectionEditor barrels)
         {
             InitializeComponent();
-            this._editor = barrels;
+            _editor = barrels;
             structDataEditor1.DataChanged += _editor.OnDataChanged;
         }
 

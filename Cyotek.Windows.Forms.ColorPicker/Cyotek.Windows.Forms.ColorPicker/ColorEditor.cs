@@ -58,11 +58,11 @@ namespace Cyotek.Windows.Forms
         /// </summary>
         public ColorEditor()
         {
-            this.InitializeComponent();
+            InitializeComponent();
 
             _color = Color.Black;
             _orientation = Orientation.Vertical;
-            this.Size = new Size(200, 260);
+            Size = new Size(200, 260);
             _showAlphaChannel = true;
             _showColorSpaceLabels = true;
         }
@@ -74,15 +74,15 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler OrientationChanged
         {
-            add { this.Events.AddHandler(_eventOrientationChanged, value); }
-            remove { this.Events.RemoveHandler(_eventOrientationChanged, value); }
+            add { Events.AddHandler(_eventOrientationChanged, value); }
+            remove { Events.RemoveHandler(_eventOrientationChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ShowAlphaChannelChanged
         {
-            add { this.Events.AddHandler(_eventShowAlphaChannelChanged, value); }
-            remove { this.Events.RemoveHandler(_eventShowAlphaChannelChanged, value); }
+            add { Events.AddHandler(_eventShowAlphaChannelChanged, value); }
+            remove { Events.RemoveHandler(_eventShowAlphaChannelChanged, value); }
         }
 
         /// <summary>
@@ -91,8 +91,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ShowColorSpaceLabelsChanged
         {
-            add { this.Events.AddHandler(_eventShowColorSpaceLabelsChanged, value); }
-            remove { this.Events.RemoveHandler(_eventShowColorSpaceLabelsChanged, value); }
+            add { Events.AddHandler(_eventShowColorSpaceLabelsChanged, value); }
+            remove { Events.RemoveHandler(_eventShowColorSpaceLabelsChanged, value); }
         }
 
         #endregion
@@ -110,20 +110,20 @@ namespace Cyotek.Windows.Forms
             get { return _hslColor; }
             set
             {
-                if (this.HslColor != value)
+                if (HslColor != value)
                 {
                     _hslColor = value;
 
-                    if (!this.LockUpdates)
+                    if (!LockUpdates)
                     {
-                        this.LockUpdates = true;
-                        this.Color = value.ToRgbColor();
-                        this.LockUpdates = false;
-                        this.UpdateFields(false);
+                        LockUpdates = true;
+                        Color = value.ToRgbColor();
+                        LockUpdates = false;
+                        UpdateFields(false);
                     }
                     else
                     {
-                        this.OnColorChanged(EventArgs.Empty);
+                        OnColorChanged(EventArgs.Empty);
                     }
                 }
             }
@@ -140,11 +140,11 @@ namespace Cyotek.Windows.Forms
             get { return _orientation; }
             set
             {
-                if (this.Orientation != value)
+                if (Orientation != value)
                 {
                     _orientation = value;
 
-                    this.OnOrientationChanged(EventArgs.Empty);
+                    OnOrientationChanged(EventArgs.Empty);
                 }
             }
         }
@@ -160,7 +160,7 @@ namespace Cyotek.Windows.Forms
                 {
                     _showAlphaChannel = value;
 
-                    this.OnShowAlphaChannelChanged(EventArgs.Empty);
+                    OnShowAlphaChannelChanged(EventArgs.Empty);
                 }
             }
         }
@@ -176,7 +176,7 @@ namespace Cyotek.Windows.Forms
                 {
                     _showColorSpaceLabels = value;
 
-                    this.OnShowColorSpaceLabelsChanged(EventArgs.Empty);
+                    OnShowColorSpaceLabelsChanged(EventArgs.Empty);
                 }
             }
         }
@@ -199,9 +199,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.UpdateFields(false);
+            UpdateFields(false);
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -214,14 +214,14 @@ namespace Cyotek.Windows.Forms
         {
             base.OnDockChanged(e);
 
-            this.ResizeComponents();
+            ResizeComponents();
         }
 
         protected override void OnFontChanged(EventArgs e)
         {
             base.OnFontChanged(e);
 
-            this.SetDropDownWidth();
+            SetDropDownWidth();
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnLoad(e);
 
-            this.ResizeComponents();
+            ResizeComponents();
         }
 
         /// <summary>
@@ -243,9 +243,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.ResizeComponents();
+            ResizeComponents();
 
-            handler = (EventHandler)this.Events[_eventOrientationChanged];
+            handler = (EventHandler)Events[_eventOrientationChanged];
 
             handler?.Invoke(this, e);
         }
@@ -258,7 +258,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnPaddingChanged(e);
 
-            this.ResizeComponents();
+            ResizeComponents();
         }
 
         /// <summary>
@@ -269,7 +269,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnResize(e);
 
-            this.ResizeComponents();
+            ResizeComponents();
         }
 
         /// <summary>
@@ -280,10 +280,10 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.SetControlStates();
-            this.ResizeComponents();
+            SetControlStates();
+            ResizeComponents();
 
-            handler = (EventHandler)this.Events[_eventShowAlphaChannelChanged];
+            handler = (EventHandler)Events[_eventShowAlphaChannelChanged];
 
             handler?.Invoke(this, e);
         }
@@ -296,10 +296,10 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.SetControlStates();
-            this.ResizeComponents();
+            SetControlStates();
+            ResizeComponents();
 
-            handler = (EventHandler)this.Events[_eventShowColorSpaceLabelsChanged];
+            handler = (EventHandler)Events[_eventShowColorSpaceLabelsChanged];
 
             handler?.Invoke(this, e);
         }
@@ -328,33 +328,33 @@ namespace Cyotek.Windows.Forms
                 int editOffset;
                 int barHorizontalOffset;
 
-                top = this.Padding.Top;
+                top = Padding.Top;
                 innerMargin = 3;
-                editWidth = TextRenderer.MeasureText("0000W", this.Font).Width + 6; // magic 6 for interior spacing+borders
+                editWidth = TextRenderer.MeasureText("0000W", Font).Width + 6; // magic 6 for interior spacing+borders
                 rowHeight = Math.Max(Math.Max(rLabel.Height, rColorBar.Height), rNumericUpDown.Height);
                 labelOffset = (rowHeight - rLabel.Height) >> 1;
                 colorBarOffset = (rowHeight - rColorBar.Height) >> 1;
                 editOffset = (rowHeight - rNumericUpDown.Height) >> 1;
                 barHorizontalOffset = _showAlphaChannel ? aLabel.Width : hLabel.Width;
 
-                switch (this.Orientation)
+                switch (Orientation)
                 {
                     case Orientation.Horizontal:
-                        columnWidth = (this.ClientSize.Width - (this.Padding.Horizontal + innerMargin)) >> 1;
+                        columnWidth = (ClientSize.Width - (Padding.Horizontal + innerMargin)) >> 1;
                         break;
                     default:
-                        columnWidth = this.ClientSize.Width - this.Padding.Horizontal;
+                        columnWidth = ClientSize.Width - Padding.Horizontal;
                         break;
                 }
 
-                group1HeaderLeft = this.Padding.Left;
+                group1HeaderLeft = Padding.Left;
                 group1EditLeft = columnWidth - editWidth;
                 group1BarLeft = group1HeaderLeft + barHorizontalOffset + innerMargin;
 
-                if (this.Orientation == Orientation.Horizontal)
+                if (Orientation == Orientation.Horizontal)
                 {
-                    group2HeaderLeft = this.Padding.Left + columnWidth + innerMargin;
-                    group2EditLeft = this.ClientSize.Width - (this.Padding.Right + editWidth);
+                    group2HeaderLeft = Padding.Left + columnWidth + innerMargin;
+                    group2EditLeft = ClientSize.Width - (Padding.Right + editWidth);
                     group2BarLeft = group2HeaderLeft + barHorizontalOffset + innerMargin;
                 }
                 else
@@ -366,7 +366,7 @@ namespace Cyotek.Windows.Forms
 
                 barWidth = group1EditLeft - (group1BarLeft + innerMargin);
 
-                this.SetBarStates(barWidth >= _minimumBarWidth);
+                SetBarStates(barWidth >= _minimumBarWidth);
 
                 // RGB header
                 if (_showColorSpaceLabels)
@@ -399,9 +399,9 @@ namespace Cyotek.Windows.Forms
                 top += rowHeight + innerMargin;
 
                 // reset top
-                if (this.Orientation == Orientation.Horizontal)
+                if (Orientation == Orientation.Horizontal)
                 {
-                    top = this.Padding.Top;
+                    top = Padding.Top;
                 }
 
                 // HSL header
@@ -448,68 +448,68 @@ namespace Cyotek.Windows.Forms
         /// <param name="userAction">if set to <c>true</c> the update is due to user interaction.</param>
         protected virtual void UpdateFields(bool userAction)
         {
-            if (!this.LockUpdates)
+            if (!LockUpdates)
             {
                 try
                 {
-                    this.LockUpdates = true;
+                    LockUpdates = true;
 
                     // RGB
                     if (!(userAction && rNumericUpDown.Focused))
                     {
-                        rNumericUpDown.Value = this.Color.R;
+                        rNumericUpDown.Value = Color.R;
                     }
                     if (!(userAction && gNumericUpDown.Focused))
                     {
-                        gNumericUpDown.Value = this.Color.G;
+                        gNumericUpDown.Value = Color.G;
                     }
                     if (!(userAction && bNumericUpDown.Focused))
                     {
-                        bNumericUpDown.Value = this.Color.B;
+                        bNumericUpDown.Value = Color.B;
                     }
-                    rColorBar.Value = this.Color.R;
-                    rColorBar.Color = this.Color;
-                    gColorBar.Value = this.Color.G;
-                    gColorBar.Color = this.Color;
-                    bColorBar.Value = this.Color.B;
-                    bColorBar.Color = this.Color;
+                    rColorBar.Value = Color.R;
+                    rColorBar.Color = Color;
+                    gColorBar.Value = Color.G;
+                    gColorBar.Color = Color;
+                    bColorBar.Value = Color.B;
+                    bColorBar.Color = Color;
 
                     // HTML
                     if (!(userAction && hexTextBox.Focused))
                     {
-                        hexTextBox.Text = this.Color.IsNamedColor ? this.Color.Name : $"{this.Color.R:X2}{this.Color.G:X2}{this.Color.B:X2}";
+                        hexTextBox.Text = Color.IsNamedColor ? Color.Name : $"{Color.R:X2}{Color.G:X2}{Color.B:X2}";
                     }
 
                     // HSL
                     if (!(userAction && hNumericUpDown.Focused))
                     {
-                        hNumericUpDown.Value = (int)this.HslColor.H;
+                        hNumericUpDown.Value = (int)HslColor.H;
                     }
                     if (!(userAction && sNumericUpDown.Focused))
                     {
-                        sNumericUpDown.Value = (int)(this.HslColor.S * 100);
+                        sNumericUpDown.Value = (int)(HslColor.S * 100);
                     }
                     if (!(userAction && lNumericUpDown.Focused))
                     {
-                        lNumericUpDown.Value = (int)(this.HslColor.L * 100);
+                        lNumericUpDown.Value = (int)(HslColor.L * 100);
                     }
-                    hColorBar.Value = (int)this.HslColor.H;
-                    sColorBar.Color = this.Color;
-                    sColorBar.Value = (int)(this.HslColor.S * 100);
-                    lColorBar.Color = this.Color;
-                    lColorBar.Value = (int)(this.HslColor.L * 100);
+                    hColorBar.Value = (int)HslColor.H;
+                    sColorBar.Color = Color;
+                    sColorBar.Value = (int)(HslColor.S * 100);
+                    lColorBar.Color = Color;
+                    lColorBar.Value = (int)(HslColor.L * 100);
 
                     // Alpha
                     if (!(userAction && aNumericUpDown.Focused))
                     {
-                        aNumericUpDown.Value = this.Color.A;
+                        aNumericUpDown.Value = Color.A;
                     }
-                    aColorBar.Color = this.Color;
-                    aColorBar.Value = this.Color.A;
+                    aColorBar.Color = Color;
+                    aColorBar.Value = Color.A;
                 }
                 finally
                 {
-                    this.LockUpdates = false;
+                    LockUpdates = false;
                 }
             }
         }
@@ -571,9 +571,9 @@ namespace Cyotek.Windows.Forms
 
         private void FillNamedColors()
         {
-            this.AddColorProperties<SystemColors>();
-            this.AddColorProperties<Color>();
-            this.SetDropDownWidth();
+            AddColorProperties<SystemColors>();
+            AddColorProperties<Color>();
+            SetDropDownWidth();
         }
 
         private void hexTextBox_DrawItem(object sender, DrawItemEventArgs e)
@@ -598,7 +598,7 @@ namespace Cyotek.Windows.Forms
                 }
                 e.Graphics.DrawRectangle(SystemPens.ControlText, colorBox);
 
-                TextRenderer.DrawText(e.Graphics, this.AddSpaces(name), this.Font, new Point(colorBox.Right + 3, colorBox.Top), e.ForeColor);
+                TextRenderer.DrawText(e.Graphics, AddSpaces(name), Font, new Point(colorBox.Right + 3, colorBox.Top), e.ForeColor);
 
                 //if (color == Color.Transparent && (e.State & DrawItemState.Selected) != DrawItemState.Selected)
                 //  e.Graphics.DrawLine(SystemPens.ControlText, e.Bounds.Left, e.Bounds.Top, e.Bounds.Right, e.Bounds.Top);
@@ -611,7 +611,7 @@ namespace Cyotek.Windows.Forms
         {
             if (hexTextBox.Items.Count == 0)
             {
-                this.FillNamedColors();
+                FillNamedColors();
             }
         }
 
@@ -625,7 +625,7 @@ namespace Cyotek.Windows.Forms
                 case Keys.PageDown:
                     if (hexTextBox.Items.Count == 0)
                     {
-                        this.FillNamedColors();
+                        FillNamedColors();
                     }
                     break;
             }
@@ -635,9 +635,9 @@ namespace Cyotek.Windows.Forms
         {
             if (hexTextBox.SelectedIndex != -1)
             {
-                this.LockUpdates = true;
-                this.Color = Color.FromName((string)hexTextBox.SelectedItem);
-                this.LockUpdates = false;
+                LockUpdates = true;
+                Color = Color.FromName((string)hexTextBox.SelectedItem);
+                LockUpdates = false;
             }
         }
 
@@ -666,7 +666,7 @@ namespace Cyotek.Windows.Forms
         {
             if (hexTextBox.Items.Count != 0)
             {
-                hexTextBox.DropDownWidth = (hexTextBox.ItemHeight * 2) + hexTextBox.Items.Cast<string>().Max(s => TextRenderer.MeasureText(s, this.Font).Width);
+                hexTextBox.DropDownWidth = (hexTextBox.ItemHeight * 2) + hexTextBox.Items.Cast<string>().Max(s => TextRenderer.MeasureText(s, Font).Width);
             }
         }
 
@@ -677,7 +677,7 @@ namespace Cyotek.Windows.Forms
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         private void ValueChangedHandler(object sender, EventArgs e)
         {
-            if (!this.LockUpdates)
+            if (!LockUpdates)
             {
                 bool useHsl;
                 bool useRgb;
@@ -687,7 +687,7 @@ namespace Cyotek.Windows.Forms
                 useRgb = false;
                 useNamed = false;
 
-                this.LockUpdates = true;
+                LockUpdates = true;
 
                 if (sender == hexTextBox)
                 {
@@ -702,7 +702,7 @@ namespace Cyotek.Windows.Forms
 
                     if (hexTextBox.Items.Count == 0)
                     {
-                        this.FillNamedColors();
+                        FillNamedColors();
                     }
 
                     namedIndex = hexTextBox.FindStringExact(text);
@@ -763,20 +763,20 @@ namespace Cyotek.Windows.Forms
 
                     color = useNamed ? Color.FromName(hexTextBox.Text) : Color.FromArgb((int)aNumericUpDown.Value, (int)rNumericUpDown.Value, (int)gNumericUpDown.Value, (int)bNumericUpDown.Value);
 
-                    this.Color = color;
-                    this.HslColor = new HslColor(color);
+                    Color = color;
+                    HslColor = new HslColor(color);
                 }
                 else if (useHsl)
                 {
                     HslColor color;
 
                     color = new HslColor((int)aNumericUpDown.Value, (double)hNumericUpDown.Value, (double)sNumericUpDown.Value / 100, (double)lNumericUpDown.Value / 100);
-                    this.HslColor = color;
-                    this.Color = color.ToRgbColor();
+                    HslColor = color;
+                    Color = color.ToRgbColor();
                 }
 
-                this.LockUpdates = false;
-                this.UpdateFields(true);
+                LockUpdates = false;
+                UpdateFields(true);
             }
         }
 
@@ -787,8 +787,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         /// <summary>
@@ -816,16 +816,16 @@ namespace Cyotek.Windows.Forms
                 {
                     _color = value;
 
-                    if (!this.LockUpdates)
+                    if (!LockUpdates)
                     {
-                        this.LockUpdates = true;
-                        this.HslColor = new HslColor(value);
-                        this.LockUpdates = false;
-                        this.UpdateFields(false);
+                        LockUpdates = true;
+                        HslColor = new HslColor(value);
+                        LockUpdates = false;
+                        UpdateFields(false);
                     }
                     else
                     {
-                        this.OnColorChanged(EventArgs.Empty);
+                        OnColorChanged(EventArgs.Empty);
                     }
                 }
             }

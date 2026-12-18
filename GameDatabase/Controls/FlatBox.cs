@@ -178,12 +178,12 @@ namespace GameDatabase.Controls
 
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            SuspendLayout();
             // 
             // FlatCombo
             // 
-            this.BackColor = MainWindow.BackgroundColor;
-            this.ResumeLayout(false);
+            BackColor = MainWindow.BackgroundColor;
+            ResumeLayout(false);
 
         }
     }

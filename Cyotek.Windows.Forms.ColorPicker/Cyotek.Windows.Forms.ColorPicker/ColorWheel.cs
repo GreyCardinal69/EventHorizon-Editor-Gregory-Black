@@ -69,13 +69,13 @@ namespace Cyotek.Windows.Forms
         /// </summary>
         public ColorWheel()
         {
-            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.Selectable | ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, true);
-            this.Color = Color.Black;
-            this.ColorStep = 4;
-            this.SelectionSize = 10;
-            this.SmallChange = 1;
-            this.LargeChange = 5;
-            this.SelectionGlyph = this.CreateSelectionGlyph();
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.Selectable | ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, true);
+            Color = Color.Black;
+            ColorStep = 4;
+            SelectionSize = 10;
+            SmallChange = 1;
+            LargeChange = 5;
+            SelectionGlyph = CreateSelectionGlyph();
         }
 
         #endregion
@@ -85,36 +85,36 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorStepChanged
         {
-            add { this.Events.AddHandler(_eventColorStepChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorStepChanged, value); }
+            add { Events.AddHandler(_eventColorStepChanged, value); }
+            remove { Events.RemoveHandler(_eventColorStepChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler HslColorChanged
         {
-            add { this.Events.AddHandler(_eventHslColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventHslColorChanged, value); }
+            add { Events.AddHandler(_eventHslColorChanged, value); }
+            remove { Events.RemoveHandler(_eventHslColorChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler LargeChangeChanged
         {
-            add { this.Events.AddHandler(_eventLargeChangeChanged, value); }
-            remove { this.Events.RemoveHandler(_eventLargeChangeChanged, value); }
+            add { Events.AddHandler(_eventLargeChangeChanged, value); }
+            remove { Events.RemoveHandler(_eventLargeChangeChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler SelectionSizeChanged
         {
-            add { this.Events.AddHandler(_eventSelectionSizeChanged, value); }
-            remove { this.Events.RemoveHandler(_eventSelectionSizeChanged, value); }
+            add { Events.AddHandler(_eventSelectionSizeChanged, value); }
+            remove { Events.RemoveHandler(_eventSelectionSizeChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler SmallChangeChanged
         {
-            add { this.Events.AddHandler(_eventSmallChangeChanged, value); }
-            remove { this.Events.RemoveHandler(_eventSmallChangeChanged, value); }
+            add { Events.AddHandler(_eventSmallChangeChanged, value); }
+            remove { Events.RemoveHandler(_eventSmallChangeChanged, value); }
         }
 
         #endregion
@@ -138,11 +138,11 @@ namespace Cyotek.Windows.Forms
                     throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be between 1 and 359");
                 }
 
-                if (this.ColorStep != value)
+                if (ColorStep != value)
                 {
                     _colorStep = value;
 
-                    this.OnColorStepChanged(EventArgs.Empty);
+                    OnColorStepChanged(EventArgs.Empty);
                 }
             }
         }
@@ -176,11 +176,11 @@ namespace Cyotek.Windows.Forms
             get { return _hslColor; }
             set
             {
-                if (this.HslColor != value)
+                if (HslColor != value)
                 {
                     _hslColor = value;
 
-                    this.OnHslColorChanged(EventArgs.Empty);
+                    OnHslColorChanged(EventArgs.Empty);
                 }
             }
         }
@@ -196,11 +196,11 @@ namespace Cyotek.Windows.Forms
             get { return _largeChange; }
             set
             {
-                if (this.LargeChange != value)
+                if (LargeChange != value)
                 {
                     _largeChange = value;
 
-                    this.OnLargeChangeChanged(EventArgs.Empty);
+                    OnLargeChangeChanged(EventArgs.Empty);
                 }
             }
         }
@@ -216,11 +216,11 @@ namespace Cyotek.Windows.Forms
             get { return _selectionSize; }
             set
             {
-                if (this.SelectionSize != value)
+                if (SelectionSize != value)
                 {
                     _selectionSize = value;
 
-                    this.OnSelectionSizeChanged(EventArgs.Empty);
+                    OnSelectionSizeChanged(EventArgs.Empty);
                 }
             }
         }
@@ -236,11 +236,11 @@ namespace Cyotek.Windows.Forms
             get { return _smallChange; }
             set
             {
-                if (this.SmallChange != value)
+                if (SmallChange != value)
                 {
                     _smallChange = value;
 
-                    this.OnSmallChangeChanged(EventArgs.Empty);
+                    OnSmallChangeChanged(EventArgs.Empty);
                 }
             }
         }
@@ -294,9 +294,9 @@ namespace Cyotek.Windows.Forms
                 _updateCount--;
             }
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.Invalidate();
+                Invalidate();
             }
         }
 
@@ -312,32 +312,32 @@ namespace Cyotek.Windows.Forms
             colors = new List<Color>();
 
             // Only define the points if the control is above a minimum size, otherwise if it's too small, you get an "out of memory" exceptions (of all things) when creating the brush
-            if (this.ClientSize.Width > 16 && this.ClientSize.Height > 16)
+            if (ClientSize.Width > 16 && ClientSize.Height > 16)
             {
                 int w;
                 int h;
 
-                w = this.ClientSize.Width;
-                h = this.ClientSize.Height;
+                w = ClientSize.Width;
+                h = ClientSize.Height;
 
                 _centerPoint = new PointF(w / 2.0F, h / 2.0F);
-                _radius = this.GetRadius(_centerPoint);
+                _radius = GetRadius(_centerPoint);
 
-                for (double angle = 0; angle < 360; angle += this.ColorStep)
+                for (double angle = 0; angle < 360; angle += ColorStep)
                 {
                     double angleR;
                     PointF location;
 
                     angleR = angle * (Math.PI / 180);
-                    location = this.GetColorLocation(angleR, _radius);
+                    location = GetColorLocation(angleR, _radius);
 
                     points.Add(location);
                     colors.Add(new HslColor(angle, 1, 0.5).ToRgbColor());
                 }
             }
 
-            this.Points = points.ToArray();
-            this.Colors = colors.ToArray();
+            Points = points.ToArray();
+            Colors = colors.ToArray();
         }
 
         /// <summary>
@@ -347,13 +347,13 @@ namespace Cyotek.Windows.Forms
         {
             Brush result;
 
-            if (this.Points.Length != 0 && this.Points.Length == this.Colors.Length)
+            if (Points.Length != 0 && Points.Length == Colors.Length)
             {
-                result = new PathGradientBrush(this.Points, WrapMode.Clamp)
+                result = new PathGradientBrush(Points, WrapMode.Clamp)
                 {
                     CenterPoint = _centerPoint,
                     CenterColor = Color.White,
-                    SurroundColors = this.Colors
+                    SurroundColors = Colors
                 };
             }
             else
@@ -372,8 +372,8 @@ namespace Cyotek.Windows.Forms
             Image image;
             int halfSize;
 
-            halfSize = this.SelectionSize / 2;
-            image = new Bitmap(this.SelectionSize + 1, this.SelectionSize + 1, PixelFormat.Format32bppArgb);
+            halfSize = SelectionSize / 2;
+            image = new Bitmap(SelectionSize + 1, SelectionSize + 1, PixelFormat.Format32bppArgb);
 
             using (Graphics g = Graphics.FromImage(image))
             {
@@ -382,8 +382,8 @@ namespace Cyotek.Windows.Forms
                 diamondOuter = new[]
                                {
                          new Point(halfSize, 0),
-                         new Point(this.SelectionSize, halfSize),
-                         new Point(halfSize, this.SelectionSize),
+                         new Point(SelectionSize, halfSize),
+                         new Point(halfSize, SelectionSize),
                          new Point(0, halfSize)
                        };
 
@@ -392,15 +392,15 @@ namespace Cyotek.Windows.Forms
 
                 using (Pen pen = new Pen(Color.FromArgb(128, SystemColors.ControlDark)))
                 {
-                    g.DrawLine(pen, halfSize, 1, this.SelectionSize - 1, halfSize);
-                    g.DrawLine(pen, halfSize, 2, this.SelectionSize - 2, halfSize);
-                    g.DrawLine(pen, halfSize, this.SelectionSize - 1, this.SelectionSize - 2, halfSize + 1);
-                    g.DrawLine(pen, halfSize, this.SelectionSize - 2, this.SelectionSize - 3, halfSize + 1);
+                    g.DrawLine(pen, halfSize, 1, SelectionSize - 1, halfSize);
+                    g.DrawLine(pen, halfSize, 2, SelectionSize - 2, halfSize);
+                    g.DrawLine(pen, halfSize, SelectionSize - 1, SelectionSize - 2, halfSize + 1);
+                    g.DrawLine(pen, halfSize, SelectionSize - 2, SelectionSize - 3, halfSize + 1);
                 }
 
                 using (Pen pen = new Pen(Color.FromArgb(196, SystemColors.ControlLightLight)))
                 {
-                    g.DrawLine(pen, halfSize, this.SelectionSize - 1, 1, halfSize);
+                    g.DrawLine(pen, halfSize, SelectionSize - 1, 1, halfSize);
                 }
 
                 g.DrawLine(SystemPens.ControlLightLight, 1, halfSize, halfSize, 1);
@@ -422,9 +422,9 @@ namespace Cyotek.Windows.Forms
                     _brush.Dispose();
                 }
 
-                if (this.SelectionGlyph != null)
+                if (SelectionGlyph != null)
                 {
-                    this.SelectionGlyph.Dispose();
+                    SelectionGlyph.Dispose();
                 }
             }
 
@@ -437,7 +437,7 @@ namespace Cyotek.Windows.Forms
         /// <param name="color">The color.</param>
         protected PointF GetColorLocation(Color color)
         {
-            return this.GetColorLocation(new HslColor(color));
+            return GetColorLocation(new HslColor(color));
         }
 
         /// <summary>
@@ -452,7 +452,7 @@ namespace Cyotek.Windows.Forms
             angle = color.H * Math.PI / 180;
             radius = _radius * color.S;
 
-            return this.GetColorLocation(angle, radius);
+            return GetColorLocation(angle, radius);
         }
 
         protected PointF GetColorLocation(double angleR, double radius)
@@ -460,15 +460,15 @@ namespace Cyotek.Windows.Forms
             double x;
             double y;
 
-            x = this.Padding.Left + _centerPoint.X + (Math.Cos(angleR) * radius);
-            y = this.Padding.Top + _centerPoint.Y - (Math.Sin(angleR) * radius);
+            x = Padding.Left + _centerPoint.X + (Math.Cos(angleR) * radius);
+            y = Padding.Top + _centerPoint.Y - (Math.Sin(angleR) * radius);
 
             return new PointF((float)x, (float)y);
         }
 
         protected float GetRadius(PointF centerPoint)
         {
-            return Math.Min(centerPoint.X, centerPoint.Y) - (Math.Max(this.Padding.Horizontal, this.Padding.Vertical) + (this.SelectionSize / 2));
+            return Math.Min(centerPoint.X, centerPoint.Y) - (Math.Max(Padding.Horizontal, Padding.Vertical) + (SelectionSize / 2));
         }
 
         /// <summary>
@@ -516,13 +516,13 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (!this.LockUpdates)
+            if (!LockUpdates)
             {
-                this.HslColor = new HslColor(this.Color);
+                HslColor = new HslColor(Color);
             }
-            this.Refresh();
+            Refresh();
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -535,9 +535,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.RefreshWheel();
+            RefreshWheel();
 
-            handler = (EventHandler)this.Events[_eventColorStepChanged];
+            handler = (EventHandler)Events[_eventColorStepChanged];
 
             handler?.Invoke(this, e);
         }
@@ -550,7 +550,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnGotFocus(e);
 
-            this.Invalidate();
+            Invalidate();
         }
 
         /// <summary>
@@ -561,13 +561,13 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            if (!this.LockUpdates)
+            if (!LockUpdates)
             {
-                this.Color = this.HslColor.ToRgbColor();
+                Color = HslColor.ToRgbColor();
             }
-            this.Invalidate();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventHslColorChanged];
+            handler = (EventHandler)Events[_eventHslColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -582,10 +582,10 @@ namespace Cyotek.Windows.Forms
             double hue;
             int step;
 
-            color = this.HslColor;
+            color = HslColor;
             hue = color.H;
 
-            step = e.Shift ? this.LargeChange : this.SmallChange;
+            step = e.Shift ? LargeChange : SmallChange;
 
             switch (e.KeyCode)
             {
@@ -598,10 +598,10 @@ namespace Cyotek.Windows.Forms
                     hue -= step;
                     break;
                 case Keys.PageUp:
-                    hue += this.LargeChange;
+                    hue += LargeChange;
                     break;
                 case Keys.PageDown:
-                    hue -= this.LargeChange;
+                    hue -= LargeChange;
                     break;
             }
 
@@ -620,10 +620,10 @@ namespace Cyotek.Windows.Forms
 
                 // As the Color and HslColor properties update each other, need to temporarily disable this and manually set both
                 // otherwise the wheel "sticks" due to imprecise conversion from RGB to HSL
-                this.LockUpdates = true;
-                this.Color = color.ToRgbColor();
-                this.HslColor = color;
-                this.LockUpdates = false;
+                LockUpdates = true;
+                Color = color.ToRgbColor();
+                HslColor = color;
+                LockUpdates = false;
 
                 e.Handled = true;
             }
@@ -639,7 +639,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventLargeChangeChanged];
+            handler = (EventHandler)Events[_eventLargeChangeChanged];
 
             handler?.Invoke(this, e);
         }
@@ -652,7 +652,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnLostFocus(e);
 
-            this.Invalidate();
+            Invalidate();
         }
 
         /// <summary>
@@ -663,15 +663,15 @@ namespace Cyotek.Windows.Forms
         {
             base.OnMouseDown(e);
 
-            if (!this.Focused && this.TabStop)
+            if (!Focused && TabStop)
             {
-                this.Focus();
+                Focus();
             }
 
-            if (e.Button == MouseButtons.Left && this.IsPointInWheel(e.Location))
+            if (e.Button == MouseButtons.Left && IsPointInWheel(e.Location))
             {
                 _dragStartedWithinWheel = true;
-                this.SetColor(e.Location);
+                SetColor(e.Location);
             }
         }
 
@@ -685,7 +685,7 @@ namespace Cyotek.Windows.Forms
 
             if (e.Button == MouseButtons.Left && _dragStartedWithinWheel)
             {
-                this.SetColor(e.Location);
+                SetColor(e.Location);
             }
         }
 
@@ -708,7 +708,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnPaddingChanged(e);
 
-            this.RefreshWheel();
+            RefreshWheel();
         }
 
         /// <summary>
@@ -719,32 +719,32 @@ namespace Cyotek.Windows.Forms
         {
             base.OnPaint(e);
 
-            if (this.AllowPainting)
+            if (AllowPainting)
             {
-                this.OnPaintBackground(e); // HACK: Easiest way of supporting things like BackgroundImage, BackgroundImageLayout etc
+                OnPaintBackground(e); // HACK: Easiest way of supporting things like BackgroundImage, BackgroundImageLayout etc
 
                 // if the parent is using a transparent color, it's likely to be something like a TabPage in a tab control
                 // so we'll draw the parent background instead, to avoid having an ugly solid color
-                if (this.BackgroundImage == null && this.Parent != null && (this.BackColor == this.Parent.BackColor || this.Parent.BackColor.A != 255))
+                if (BackgroundImage == null && Parent != null && (BackColor == Parent.BackColor || Parent.BackColor.A != 255))
                 {
-                    ButtonRenderer.DrawParentBackground(e.Graphics, this.DisplayRectangle, this);
+                    ButtonRenderer.DrawParentBackground(e.Graphics, DisplayRectangle, this);
                 }
 
                 if (_brush != null)
                 {
-                    e.Graphics.FillPie(_brush, this.ClientRectangle, 0, 360);
+                    e.Graphics.FillPie(_brush, ClientRectangle, 0, 360);
                 }
                 // HACK: smooth out the edge of the wheel.
                 // https://github.com/cyotek/Cyotek.Windows.Forms.ColorPicker/issues/1 - the linked source doesn't do this hack yet draws with a smoother edge
                 e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                using (Pen pen = new Pen(this.BackColor, 2))
+                using (Pen pen = new Pen(BackColor, 2))
                 {
                     e.Graphics.DrawEllipse(pen, new RectangleF(_centerPoint.X - _radius, _centerPoint.Y - _radius, _radius * 2, _radius * 2));
                 }
 
-                if (!this.Color.IsEmpty)
+                if (!Color.IsEmpty)
                 {
-                    this.PaintCurrentColor(e);
+                    PaintCurrentColor(e);
                 }
             }
         }
@@ -757,7 +757,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnResize(e);
 
-            this.RefreshWheel();
+            RefreshWheel();
         }
 
         /// <summary>
@@ -768,12 +768,12 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.SelectionGlyph?.Dispose();
+            SelectionGlyph?.Dispose();
 
-            this.SelectionGlyph = this.CreateSelectionGlyph();
-            this.RefreshWheel();
+            SelectionGlyph = CreateSelectionGlyph();
+            RefreshWheel();
 
-            handler = (EventHandler)this.Events[_eventSelectionSizeChanged];
+            handler = (EventHandler)Events[_eventSelectionSizeChanged];
 
             handler?.Invoke(this, e);
         }
@@ -786,49 +786,49 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventSmallChangeChanged];
+            handler = (EventHandler)Events[_eventSmallChangeChanged];
 
             handler?.Invoke(this, e);
         }
 
         protected void PaintColor(PaintEventArgs e, HslColor color)
         {
-            this.PaintColor(e, color, false);
+            PaintColor(e, color, false);
         }
 
         protected virtual void PaintColor(PaintEventArgs e, HslColor color, bool includeFocus)
         {
             PointF location;
 
-            location = this.GetColorLocation(color);
+            location = GetColorLocation(color);
 
             if (!float.IsNaN(location.X) && !float.IsNaN(location.Y))
             {
                 int x;
                 int y;
 
-                x = (int)location.X - (this.SelectionSize / 2);
-                y = (int)location.Y - (this.SelectionSize / 2);
+                x = (int)location.X - (SelectionSize / 2);
+                y = (int)location.Y - (SelectionSize / 2);
 
-                if (this.SelectionGlyph == null)
+                if (SelectionGlyph == null)
                 {
-                    e.Graphics.DrawRectangle(Pens.Black, x, y, this.SelectionSize, this.SelectionSize);
+                    e.Graphics.DrawRectangle(Pens.Black, x, y, SelectionSize, SelectionSize);
                 }
                 else
                 {
-                    e.Graphics.DrawImage(this.SelectionGlyph, x, y);
+                    e.Graphics.DrawImage(SelectionGlyph, x, y);
                 }
 
-                if (this.Focused && includeFocus)
+                if (Focused && includeFocus)
                 {
-                    ControlPaint.DrawFocusRectangle(e.Graphics, new Rectangle(x - 1, y - 1, this.SelectionSize + 2, this.SelectionSize + 2));
+                    ControlPaint.DrawFocusRectangle(e.Graphics, new Rectangle(x - 1, y - 1, SelectionSize + 2, SelectionSize + 2));
                 }
             }
         }
 
         protected virtual void PaintCurrentColor(PaintEventArgs e)
         {
-            this.PaintColor(e, this.HslColor, true);
+            PaintColor(e, HslColor, true);
         }
 
         protected virtual void SetColor(Point point)
@@ -839,8 +839,8 @@ namespace Cyotek.Windows.Forms
             double distance;
             double saturation;
 
-            dx = Math.Abs(point.X - _centerPoint.X - this.Padding.Left);
-            dy = Math.Abs(point.Y - _centerPoint.Y - this.Padding.Top);
+            dx = Math.Abs(point.X - _centerPoint.X - Padding.Left);
+            dy = Math.Abs(point.Y - _centerPoint.Y - Padding.Top);
             angle = Math.Atan(dy / dx) / Math.PI * 180;
             distance = Math.Pow(Math.Pow(dx, 2) + Math.Pow(dy, 2), 0.5);
             saturation = distance / _radius;
@@ -859,10 +859,10 @@ namespace Cyotek.Windows.Forms
                 angle = 360 - angle;
             }
 
-            this.LockUpdates = true;
-            this.HslColor = new HslColor(angle, saturation, 0.5);
-            this.Color = this.HslColor.ToRgbColor();
-            this.LockUpdates = false;
+            LockUpdates = true;
+            HslColor = new HslColor(angle, saturation, 0.5);
+            Color = HslColor.ToRgbColor();
+            LockUpdates = false;
         }
 
         /// <summary>
@@ -875,9 +875,9 @@ namespace Cyotek.Windows.Forms
                 _brush.Dispose();
             }
 
-            this.CalculateWheel();
-            _brush = this.CreateGradientBrush();
-            this.Invalidate();
+            CalculateWheel();
+            _brush = CreateGradientBrush();
+            Invalidate();
         }
 
         #endregion
@@ -887,8 +887,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         /// <summary>
@@ -902,11 +902,11 @@ namespace Cyotek.Windows.Forms
             get { return _color; }
             set
             {
-                if (this.Color != value)
+                if (Color != value)
                 {
                     _color = value;
 
-                    this.OnColorChanged(EventArgs.Empty);
+                    OnColorChanged(EventArgs.Empty);
                 }
             }
         }

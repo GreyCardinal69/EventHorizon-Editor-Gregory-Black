@@ -64,7 +64,7 @@ namespace EditorDatabase.DataModel
             Dependencies = serializable.Dependencies?.Select(id => new Wrapper<Technology> { Item = database.GetTechnologyId(id) }).ToArray();
             _content = CreateContent(serializable.Type);
             _content.Load(serializable, database);
-            this.CustomCraftingLevel = new NumericValue<int>(serializable.CustomCraftingLevel, 0, int.MaxValue);
+            CustomCraftingLevel = new NumericValue<int>(serializable.CustomCraftingLevel, 0, int.MaxValue);
             OnDataDeserialized(serializable, database);
         }
 
@@ -78,7 +78,7 @@ namespace EditorDatabase.DataModel
             serializable.Price = Price.Value;
             serializable.Hidden = Hidden;
             serializable.Special = Special;
-            serializable.CustomCraftingLevel = this.CustomCraftingLevel.Value;
+            serializable.CustomCraftingLevel = CustomCraftingLevel.Value;
             if (Dependencies == null || Dependencies.Length == 0)
                 serializable.Dependencies = null;
             else
@@ -100,7 +100,7 @@ namespace EditorDatabase.DataModel
                 yield return new Property(this, type.GetField("Hidden"), DataChangedEvent);
                 yield return new Property(this, type.GetField("Special"), DataChangedEvent);
                 yield return new Property(this, type.GetField("Dependencies"), DataChangedEvent);
-                yield return new Property(this, type.GetField("CustomCraftingLevel"), this.DataChangedEvent);
+                yield return new Property(this, type.GetField("CustomCraftingLevel"), DataChangedEvent);
                 foreach (System.Reflection.FieldInfo item in _content.GetType().GetFields().Where(f => f.IsPublic && !f.IsStatic))
                     yield return new Property(_content, item, DataChangedEvent);
             }
@@ -142,15 +142,15 @@ namespace EditorDatabase.DataModel
         {
             Component = database.GetComponentId(serializable.ItemId);
             if (Component.IsNull)
-                throw new DatabaseException(this.GetType().Name + " (" + serializable.Id + "): Component cannot be null");
+                throw new DatabaseException(GetType().Name + " (" + serializable.Id + "): Component cannot be null");
             Faction = database.GetFactionId(serializable.Faction);
-            this.DoesnPreventUnlocking = serializable.DoesnPreventUnlocking;
+            DoesnPreventUnlocking = serializable.DoesnPreventUnlocking;
             OnDataDeserialized(serializable, database);
         }
 
         public void Save(ref TechnologySerializable serializable)
         {
-            serializable.DoesnPreventUnlocking = this.DoesnPreventUnlocking;
+            serializable.DoesnPreventUnlocking = DoesnPreventUnlocking;
             serializable.ItemId = Component.Value;
             serializable.Faction = Faction.Value;
             OnDataSerialized(ref serializable);
@@ -170,7 +170,7 @@ namespace EditorDatabase.DataModel
         {
             Ship = database.GetShipId(serializable.ItemId);
             if (Ship.IsNull)
-                throw new DatabaseException(this.GetType().Name + " (" + serializable.Id + "): Ship cannot be null");
+                throw new DatabaseException(GetType().Name + " (" + serializable.Id + "): Ship cannot be null");
 
             OnDataDeserialized(serializable, database);
         }
@@ -193,7 +193,7 @@ namespace EditorDatabase.DataModel
         {
             Satellite = database.GetSatelliteId(serializable.ItemId);
             if (Satellite.IsNull)
-                throw new DatabaseException(this.GetType().Name + " (" + serializable.Id + "): Satellite cannot be null");
+                throw new DatabaseException(GetType().Name + " (" + serializable.Id + "): Satellite cannot be null");
             Faction = database.GetFactionId(serializable.Faction);
 
             OnDataDeserialized(serializable, database);

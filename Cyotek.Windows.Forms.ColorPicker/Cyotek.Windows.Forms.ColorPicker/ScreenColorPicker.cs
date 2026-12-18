@@ -63,15 +63,15 @@ namespace Cyotek.Windows.Forms
         /// </summary>
         public ScreenColorPicker()
         {
-            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
-            this.SetStyle(ControlStyles.Selectable | ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, false);
-            this.Zoom = 8;
-            this.Color = Color.Empty;
-            this.ShowTextWithSnapshot = false;
-            this.TabStop = false;
-            this.TabIndex = 0;
-            this.ShowGrid = true;
-            this.GridColor = SystemColors.ControlDark;
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            SetStyle(ControlStyles.Selectable | ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, false);
+            Zoom = 8;
+            Color = Color.Empty;
+            ShowTextWithSnapshot = false;
+            TabStop = false;
+            TabIndex = 0;
+            ShowGrid = true;
+            GridColor = SystemColors.ControlDark;
         }
 
         #endregion
@@ -81,36 +81,36 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler GridColorChanged
         {
-            add { this.Events.AddHandler(_eventGridColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventGridColorChanged, value); }
+            add { Events.AddHandler(_eventGridColorChanged, value); }
+            remove { Events.RemoveHandler(_eventGridColorChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ImageChanged
         {
-            add { this.Events.AddHandler(_eventImageChanged, value); }
-            remove { this.Events.RemoveHandler(_eventImageChanged, value); }
+            add { Events.AddHandler(_eventImageChanged, value); }
+            remove { Events.RemoveHandler(_eventImageChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ShowGridChanged
         {
-            add { this.Events.AddHandler(_eventShowGridChanged, value); }
-            remove { this.Events.RemoveHandler(_eventShowGridChanged, value); }
+            add { Events.AddHandler(_eventShowGridChanged, value); }
+            remove { Events.RemoveHandler(_eventShowGridChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ShowTextWithSnapshotChanged
         {
-            add { this.Events.AddHandler(_eventShowTextWithSnapshotChanged, value); }
-            remove { this.Events.RemoveHandler(_eventShowTextWithSnapshotChanged, value); }
+            add { Events.AddHandler(_eventShowTextWithSnapshotChanged, value); }
+            remove { Events.RemoveHandler(_eventShowTextWithSnapshotChanged, value); }
         }
 
         [Category("Property Changed")]
         public event EventHandler ZoomChanged
         {
-            add { this.Events.AddHandler(_eventZoomChanged, value); }
-            remove { this.Events.RemoveHandler(_eventZoomChanged, value); }
+            add { Events.AddHandler(_eventZoomChanged, value); }
+            remove { Events.RemoveHandler(_eventZoomChanged, value); }
         }
 
         #endregion
@@ -128,11 +128,11 @@ namespace Cyotek.Windows.Forms
             get { return _gridColor; }
             set
             {
-                if (this.GridColor != value)
+                if (GridColor != value)
                 {
                     _gridColor = value;
 
-                    this.OnGridColorChanged(EventArgs.Empty);
+                    OnGridColorChanged(EventArgs.Empty);
                 }
             }
         }
@@ -155,11 +155,11 @@ namespace Cyotek.Windows.Forms
             get { return _image; }
             set
             {
-                if (this.Image != value)
+                if (Image != value)
                 {
                     _image = value;
 
-                    this.OnImageChanged(EventArgs.Empty);
+                    OnImageChanged(EventArgs.Empty);
                 }
             }
         }
@@ -175,11 +175,11 @@ namespace Cyotek.Windows.Forms
             get { return _showGrid; }
             set
             {
-                if (this.ShowGrid != value)
+                if (ShowGrid != value)
                 {
                     _showGrid = value;
 
-                    this.OnShowGridChanged(EventArgs.Empty);
+                    OnShowGridChanged(EventArgs.Empty);
                 }
             }
         }
@@ -195,11 +195,11 @@ namespace Cyotek.Windows.Forms
             get { return _showTextWithSnapshot; }
             set
             {
-                if (this.ShowTextWithSnapshot != value)
+                if (ShowTextWithSnapshot != value)
                 {
                     _showTextWithSnapshot = value;
 
-                    this.OnShowTextWithSnapshotChanged(EventArgs.Empty);
+                    OnShowTextWithSnapshotChanged(EventArgs.Empty);
                 }
             }
         }
@@ -243,11 +243,11 @@ namespace Cyotek.Windows.Forms
             get { return _zoom; }
             set
             {
-                if (this.Zoom != value)
+                if (Zoom != value)
                 {
                     _zoom = value;
 
-                    this.OnZoomChanged(EventArgs.Empty);
+                    OnZoomChanged(EventArgs.Empty);
                 }
             }
         }
@@ -281,17 +281,17 @@ namespace Cyotek.Windows.Forms
         {
             Size size;
 
-            if (this.SnapshotImage != null)
+            if (SnapshotImage != null)
             {
-                this.SnapshotImage.Dispose();
-                this.SnapshotImage = null;
+                SnapshotImage.Dispose();
+                SnapshotImage = null;
             }
 
-            size = this.GetSnapshotSize();
+            size = GetSnapshotSize();
             if (!size.IsEmpty)
             {
-                this.SnapshotImage = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppArgb);
-                this.Invalidate();
+                SnapshotImage = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppArgb);
+                Invalidate();
             }
         }
 
@@ -308,9 +308,9 @@ namespace Cyotek.Windows.Forms
                     _eyedropperCursor.Dispose();
                 }
 
-                if (this.SnapshotImage != null)
+                if (SnapshotImage != null)
                 {
-                    this.SnapshotImage.Dispose();
+                    SnapshotImage.Dispose();
                 }
             }
 
@@ -325,8 +325,8 @@ namespace Cyotek.Windows.Forms
             int x;
             int y;
 
-            x = this.ClientSize.Width / this.Zoom / 2;
-            y = this.ClientSize.Height / this.Zoom / 2;
+            x = ClientSize.Width / Zoom / 2;
+            y = ClientSize.Height / Zoom / 2;
 
             return new Point(x, y);
         }
@@ -339,8 +339,8 @@ namespace Cyotek.Windows.Forms
             int snapshotWidth;
             int snapshotHeight;
 
-            snapshotWidth = (int)Math.Ceiling(this.ClientSize.Width / (double)this.Zoom);
-            snapshotHeight = (int)Math.Ceiling(this.ClientSize.Height / (double)this.Zoom);
+            snapshotWidth = (int)Math.Ceiling(ClientSize.Width / (double)Zoom);
+            snapshotHeight = (int)Math.Ceiling(ClientSize.Height / (double)Zoom);
 
             return snapshotHeight != 0 && snapshotWidth != 0 ? new Size(snapshotWidth, snapshotHeight) : Size.Empty;
         }
@@ -353,7 +353,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -366,7 +366,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnFontChanged(e);
 
-            this.Invalidate();
+            Invalidate();
         }
 
         /// <summary>
@@ -377,7 +377,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnForeColorChanged(e);
 
-            this.Invalidate();
+            Invalidate();
         }
 
         /// <summary>
@@ -388,9 +388,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.Invalidate();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventGridColorChanged];
+            handler = (EventHandler)Events[_eventGridColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -403,9 +403,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.Invalidate();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventImageChanged];
+            handler = (EventHandler)Events[_eventImageChanged];
 
             handler?.Invoke(this, e);
         }
@@ -418,18 +418,18 @@ namespace Cyotek.Windows.Forms
         {
             base.OnMouseDown(e);
 
-            if (e.Button == MouseButtons.Left && !this.IsCapturing)
+            if (e.Button == MouseButtons.Left && !IsCapturing)
             {
                 if (_eyedropperCursor == null)
                 {
                     // ReSharper disable AssignNullToNotNullAttribute
-                    _eyedropperCursor = new Cursor(this.GetType().Assembly.GetManifestResourceStream(string.Concat(this.GetType().Namespace, ".Resources.eyedropper.cur")));
+                    _eyedropperCursor = new Cursor(GetType().Assembly.GetManifestResourceStream(string.Concat(GetType().Namespace, ".Resources.eyedropper.cur")));
                 }
                 // ReSharper restore AssignNullToNotNullAttribute
 
-                this.Cursor = _eyedropperCursor;
-                this.IsCapturing = true;
-                this.Invalidate();
+                Cursor = _eyedropperCursor;
+                IsCapturing = true;
+                Invalidate();
             }
         }
 
@@ -441,9 +441,9 @@ namespace Cyotek.Windows.Forms
         {
             base.OnMouseMove(e);
 
-            if (this.IsCapturing)
+            if (IsCapturing)
             {
-                this.UpdateSnapshot();
+                UpdateSnapshot();
             }
         }
 
@@ -455,11 +455,11 @@ namespace Cyotek.Windows.Forms
         {
             base.OnMouseUp(e);
 
-            if (this.IsCapturing)
+            if (IsCapturing)
             {
-                this.Cursor = Cursors.Default;
-                this.IsCapturing = false;
-                this.Invalidate();
+                Cursor = Cursors.Default;
+                IsCapturing = false;
+                Invalidate();
             }
         }
 
@@ -471,18 +471,18 @@ namespace Cyotek.Windows.Forms
         {
             base.OnPaint(e);
 
-            this.OnPaintBackground(e); // HACK: Easiest way of supporting things like BackgroundImage, BackgroundImageLayout etc
+            OnPaintBackground(e); // HACK: Easiest way of supporting things like BackgroundImage, BackgroundImageLayout etc
 
             // draw the current snapshot, if present
-            if (this.SnapshotImage != null)
+            if (SnapshotImage != null)
             {
                 e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
                 e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
-                e.Graphics.DrawImage(this.SnapshotImage, new Rectangle(0, 0, this.SnapshotImage.Width * this.Zoom, this.SnapshotImage.Height * this.Zoom), new Rectangle(Point.Empty, this.SnapshotImage.Size), GraphicsUnit.Pixel);
+                e.Graphics.DrawImage(SnapshotImage, new Rectangle(0, 0, SnapshotImage.Width * Zoom, SnapshotImage.Height * Zoom), new Rectangle(Point.Empty, SnapshotImage.Size), GraphicsUnit.Pixel);
             }
 
-            this.PaintAdornments(e);
+            PaintAdornments(e);
         }
 
         /// <summary>
@@ -493,7 +493,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnResize(e);
 
-            this.CreateSnapshotImage();
+            CreateSnapshotImage();
         }
 
         /// <summary>
@@ -504,9 +504,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.Invalidate();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventShowGridChanged];
+            handler = (EventHandler)Events[_eventShowGridChanged];
 
             handler?.Invoke(this, e);
         }
@@ -519,9 +519,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.Invalidate();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventShowTextWithSnapshotChanged];
+            handler = (EventHandler)Events[_eventShowTextWithSnapshotChanged];
 
             handler?.Invoke(this, e);
         }
@@ -534,7 +534,7 @@ namespace Cyotek.Windows.Forms
         {
             base.OnTextChanged(e);
 
-            this.Invalidate();
+            Invalidate();
         }
 
         /// <summary>
@@ -545,9 +545,9 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.CreateSnapshotImage();
+            CreateSnapshotImage();
 
-            handler = (EventHandler)this.Events[_eventZoomChanged];
+            handler = (EventHandler)Events[_eventZoomChanged];
 
             handler?.Invoke(this, e);
         }
@@ -559,27 +559,27 @@ namespace Cyotek.Windows.Forms
         protected virtual void PaintAdornments(PaintEventArgs e)
         {
             // grid
-            if (this.ShowGrid)
+            if (ShowGrid)
             {
-                this.PaintGrid(e);
+                PaintGrid(e);
             }
 
             // center marker
-            if (this.HasSnapshot)
+            if (HasSnapshot)
             {
-                this.PaintCenterMarker(e);
+                PaintCenterMarker(e);
             }
 
             // image
-            if (this.Image != null && (!this.HasSnapshot || this.ShowTextWithSnapshot))
+            if (Image != null && (!HasSnapshot || ShowTextWithSnapshot))
             {
-                e.Graphics.DrawImage(this.Image, (this.ClientSize.Width - this.Image.Size.Width) / 2, (this.ClientSize.Height - this.Image.Size.Height) / 2);
+                e.Graphics.DrawImage(Image, (ClientSize.Width - Image.Size.Width) / 2, (ClientSize.Height - Image.Size.Height) / 2);
             }
 
             // draw text
-            if (!string.IsNullOrEmpty(this.Text) && (!this.HasSnapshot || this.ShowTextWithSnapshot))
+            if (!string.IsNullOrEmpty(Text) && (!HasSnapshot || ShowTextWithSnapshot))
             {
-                TextRenderer.DrawText(e.Graphics, this.Text, this.Font, this.ClientRectangle, this.ForeColor, this.BackColor, TextFormatFlags.ExpandTabs | TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.WordEllipsis);
+                TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, ForeColor, BackColor, TextFormatFlags.ExpandTabs | TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.WordEllipsis);
             }
         }
 
@@ -591,11 +591,11 @@ namespace Cyotek.Windows.Forms
         {
             Point center;
 
-            center = this.GetCenterPoint();
+            center = GetCenterPoint();
 
-            using (Pen pen = new Pen(this.ForeColor))
+            using (Pen pen = new Pen(ForeColor))
             {
-                e.Graphics.DrawRectangle(pen, center.X * this.Zoom, center.Y * this.Zoom, this.Zoom + 2, this.Zoom + 2);
+                e.Graphics.DrawRectangle(pen, center.X * Zoom, center.Y * Zoom, Zoom + 2, Zoom + 2);
             }
         }
 
@@ -608,10 +608,10 @@ namespace Cyotek.Windows.Forms
             Rectangle viewport;
             int pixelSize;
 
-            pixelSize = this.Zoom;
-            viewport = this.ClientRectangle;
+            pixelSize = Zoom;
+            viewport = ClientRectangle;
 
-            using (Pen pen = new Pen(this.GridColor)
+            using (Pen pen = new Pen(GridColor)
             {
                 DashStyle = DashStyle.Dot
             })
@@ -638,10 +638,10 @@ namespace Cyotek.Windows.Forms
             Point cursor;
 
             cursor = MousePosition;
-            cursor.X -= this.SnapshotImage.Width / 2;
-            cursor.Y -= this.SnapshotImage.Height / 2;
+            cursor.X -= SnapshotImage.Width / 2;
+            cursor.Y -= SnapshotImage.Height / 2;
 
-            using (Graphics graphics = Graphics.FromImage(this.SnapshotImage))
+            using (Graphics graphics = Graphics.FromImage(SnapshotImage))
             {
                 Point center;
 
@@ -649,15 +649,15 @@ namespace Cyotek.Windows.Forms
                 graphics.Clear(Color.Empty);
 
                 // copy the image from the screen
-                graphics.CopyFromScreen(cursor, Point.Empty, this.SnapshotImage.Size);
+                graphics.CopyFromScreen(cursor, Point.Empty, SnapshotImage.Size);
 
                 // update the active color
-                center = this.GetCenterPoint();
-                this.Color = this.SnapshotImage.GetPixel(center.X, center.Y);
+                center = GetCenterPoint();
+                Color = SnapshotImage.GetPixel(center.X, center.Y);
 
                 // force a redraw
-                this.HasSnapshot = true;
-                this.Refresh(); // just calling Invalidate isn't enough as the display will lag
+                HasSnapshot = true;
+                Refresh(); // just calling Invalidate isn't enough as the display will lag
             }
         }
 
@@ -668,8 +668,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         /// <summary>
@@ -683,11 +683,11 @@ namespace Cyotek.Windows.Forms
             get { return _color; }
             set
             {
-                if (this.Color != value)
+                if (Color != value)
                 {
                     _color = value;
 
-                    this.OnColorChanged(EventArgs.Empty);
+                    OnColorChanged(EventArgs.Empty);
                 }
             }
         }

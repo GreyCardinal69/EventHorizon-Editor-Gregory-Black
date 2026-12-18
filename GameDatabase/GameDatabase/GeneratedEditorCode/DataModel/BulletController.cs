@@ -9,6 +9,7 @@
 using EditorDatabase.Enums;
 using EditorDatabase.Model;
 using EditorDatabase.Serializable;
+using GameDatabase;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -72,7 +73,12 @@ namespace EditorDatabase.DataModel
         public BulletControllerSerializable Serialize()
         {
             BulletControllerSerializable serializable = new BulletControllerSerializable();
-            serializable.StartingVelocityModifier = 0.1f;
+
+            if (MainWindow.MainInstance.DBESettings.AddStartingVelocityModifier)
+            {
+                serializable.StartingVelocityModifier = 0.1f;
+            }
+
             serializable.IgnoreRotation = false;
             serializable.SmartAim = false;
             serializable.X = "0";
@@ -126,13 +132,13 @@ namespace EditorDatabase.DataModel
     {
         public void Load(BulletControllerSerializable serializable, Database database)
         {
-            this.Lifetime = new NumericValue<float>(serializable.Lifetime, 0f, 3.402823E+38f);
+            Lifetime = new NumericValue<float>(serializable.Lifetime, 0f, 3.402823E+38f);
         }
 
 
         public void Save(ref BulletControllerSerializable serializable)
         {
-            serializable.Lifetime = this.Lifetime.Value;
+            serializable.Lifetime = Lifetime.Value;
         }
 
         public NumericValue<float> Lifetime = new NumericValue<float>(0f, 0f, 3.402823E+38f);

@@ -30,8 +30,8 @@ namespace Cyotek.Windows.Forms
 
         public LightnessColorSlider()
         {
-            this.BarStyle = ColorBarStyle.TwoColor;
-            this.Color = Color.Black;
+            BarStyle = ColorBarStyle.TwoColor;
+            Color = Color.Black;
         }
 
         #endregion
@@ -106,13 +106,13 @@ namespace Cyotek.Windows.Forms
         {
             HslColor color;
 
-            color = new HslColor(this.Color);
+            color = new HslColor(Color);
 
             color.L = 0;
-            this.Color1 = color.ToRgbColor();
+            Color1 = color.ToRgbColor();
 
             color.L = 1;
-            this.Color2 = color.ToRgbColor();
+            Color2 = color.ToRgbColor();
         }
 
         /// <summary>
@@ -123,10 +123,10 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler handler;
 
-            this.CreateScale();
-            this.Invalidate();
+            CreateScale();
+            Invalidate();
 
-            handler = (EventHandler)this.Events[_eventColorChanged];
+            handler = (EventHandler)Events[_eventColorChanged];
 
             handler?.Invoke(this, e);
         }
@@ -137,16 +137,16 @@ namespace Cyotek.Windows.Forms
         /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
         protected override void OnValueChanged(EventArgs e)
         {
-            if (!this.LockUpdates)
+            if (!LockUpdates)
             {
                 HslColor color;
 
-                this.LockUpdates = true;
-                color = new HslColor(this.Color);
-                color.L = this.Value / 100D;
+                LockUpdates = true;
+                color = new HslColor(Color);
+                color.L = Value / 100D;
                 _color = color.ToRgbColor();
-                this.OnColorChanged(e);
-                this.LockUpdates = false;
+                OnColorChanged(e);
+                LockUpdates = false;
             }
 
             base.OnValueChanged(e);
@@ -159,8 +159,8 @@ namespace Cyotek.Windows.Forms
         [Category("Property Changed")]
         public event EventHandler ColorChanged
         {
-            add { this.Events.AddHandler(_eventColorChanged, value); }
-            remove { this.Events.RemoveHandler(_eventColorChanged, value); }
+            add { Events.AddHandler(_eventColorChanged, value); }
+            remove { Events.RemoveHandler(_eventColorChanged, value); }
         }
 
         [Category("Appearance")]
@@ -170,16 +170,16 @@ namespace Cyotek.Windows.Forms
             get { return _color; }
             set
             {
-                if (this.Color != value)
+                if (Color != value)
                 {
                     _color = value;
 
-                    if (!this.LockUpdates)
+                    if (!LockUpdates)
                     {
-                        this.LockUpdates = true;
-                        this.Value = (float)new HslColor(value).L * 100;
-                        this.OnColorChanged(EventArgs.Empty);
-                        this.LockUpdates = false;
+                        LockUpdates = true;
+                        Value = (float)new HslColor(value).L * 100;
+                        OnColorChanged(EventArgs.Empty);
+                        LockUpdates = false;
                     }
                 }
             }

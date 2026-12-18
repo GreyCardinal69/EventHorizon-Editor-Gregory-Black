@@ -21,7 +21,7 @@ namespace GameDatabase.Controls
         }
 
         [Description("ContentAutoScroll"), Category("Layout")]
-        [DefaultValue(true)]    
+        [DefaultValue(true)]
         public bool ContentAutoScroll
         {
             get { return tableLayoutPanel.AutoScroll; }
@@ -76,7 +76,7 @@ namespace GameDatabase.Controls
         {
             InitializeComponent();
             rowsPerPage = MainWindow.MainInstance.DBESettings.ElementsPerPage;
-            this.tableLayoutPanel.SetDoubleBuffered(true);
+            tableLayoutPanel.SetDoubleBuffered(true);
             this.SetDoubleBuffered(true);
         }
 

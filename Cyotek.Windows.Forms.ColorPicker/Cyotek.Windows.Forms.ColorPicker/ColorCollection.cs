@@ -51,7 +51,7 @@ namespace Cyotek.Windows.Forms
         public ColorCollection(IEnumerable<Color> collection)
           : this()
         {
-            this.AddRange(collection);
+            AddRange(collection);
         }
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Cyotek.Windows.Forms
         {
             for (int i = 0; i < collection.Count; i++)
             {
-                this.Add(collection[i]);
+                Add(collection[i]);
 #if USENAMEHACK
         this.SetName(i, collection.GetName(i));
 #endif
@@ -77,7 +77,7 @@ namespace Cyotek.Windows.Forms
         public ColorCollection(IEnumerable<int> collection)
           : this()
         {
-            this.AddRange(collection.Select(Color.FromArgb));
+            AddRange(collection.Select(Color.FromArgb));
         }
 
         /// <summary>
@@ -87,7 +87,7 @@ namespace Cyotek.Windows.Forms
         public ColorCollection(System.Drawing.Imaging.ColorPalette collection)
           : this()
         {
-            this.AddRange(collection.Entries);
+            AddRange(collection.Entries);
         }
 
         #endregion
@@ -164,8 +164,8 @@ namespace Cyotek.Windows.Forms
 #endif
 
             e = new ColorCollectionEventArgs(-1, Color.Empty);
-            this.OnItemInserted(e);
-            this.OnCollectionChanged(e);
+            OnItemInserted(e);
+            OnCollectionChanged(e);
         }
 
         /// <summary>
@@ -185,7 +185,7 @@ namespace Cyotek.Windows.Forms
 #endif
             key = item.ToArgb();
 
-            if (_indexedLookup != null && index == this.Count - 1 && !_indexedLookup.ContainsKey(key))
+            if (_indexedLookup != null && index == Count - 1 && !_indexedLookup.ContainsKey(key))
             {
                 lock (_lock)
                 {
@@ -201,8 +201,8 @@ namespace Cyotek.Windows.Forms
             }
 
             e = new ColorCollectionEventArgs(index, item);
-            this.OnItemInserted(e);
-            this.OnCollectionChanged(e);
+            OnItemInserted(e);
+            OnCollectionChanged(e);
         }
 
         /// <summary>
@@ -233,8 +233,8 @@ namespace Cyotek.Windows.Forms
             base.RemoveItem(index);
 
             e = new ColorCollectionEventArgs(index, item);
-            this.OnItemRemoved(e);
-            this.OnCollectionChanged(e);
+            OnItemRemoved(e);
+            OnCollectionChanged(e);
         }
 
         /// <summary>
@@ -276,8 +276,8 @@ namespace Cyotek.Windows.Forms
                 base.SetItem(index, item);
 
                 e = new ColorCollectionEventArgs(index, item);
-                this.OnItemReplaced(e);
-                this.OnCollectionChanged(e);
+                OnItemReplaced(e);
+                OnCollectionChanged(e);
             }
         }
 
@@ -291,7 +291,7 @@ namespace Cyotek.Windows.Forms
         {
             foreach (Color color in colors)
             {
-                this.Add(color);
+                Add(color);
             }
         }
 
@@ -311,7 +311,7 @@ namespace Cyotek.Windows.Forms
         /// <returns>The zero-based index of the first occurrence of <c>item</c> within the entire <see cref="ColorCollection"/>, if found; otherwise, –1.</returns>
         public int Find(Color item)
         {
-            return this.Find(item.ToArgb());
+            return Find(item.ToArgb());
         }
 
         /// <summary>
@@ -326,7 +326,7 @@ namespace Cyotek.Windows.Forms
 
             if (!ignoreAlphaChannel)
             {
-                result = this.Find(item);
+                result = Find(item);
             }
             else
             {
@@ -334,7 +334,7 @@ namespace Cyotek.Windows.Forms
 
                 result = -1;
 
-                for (int i = 0; i < this.Count; i++)
+                for (int i = 0; i < Count; i++)
                 {
                     Color original;
 
@@ -361,7 +361,7 @@ namespace Cyotek.Windows.Forms
 
             if (_indexedLookup == null)
             {
-                this.BuildIndexedLookup();
+                BuildIndexedLookup();
             }
 
             if (_indexedLookup == null || !_indexedLookup.TryGetValue(item, out result))
@@ -385,8 +385,8 @@ namespace Cyotek.Windows.Forms
 
             palette = LoadPalette(fileName);
 
-            this.Clear();
-            this.AddRange(palette);
+            Clear();
+            AddRange(palette);
         }
 
         /// <summary>
@@ -419,7 +419,7 @@ namespace Cyotek.Windows.Forms
         /// <exception cref="System.ArgumentException">Thrown when an invalid sort order is specified</exception>
         public void Sort(ColorCollectionSortOrder sortOrder)
         {
-            if (this.Count > 0)
+            if (Count > 0)
             {
                 Comparison<Color> sortDelegate;
 
@@ -447,8 +447,8 @@ namespace Cyotek.Windows.Forms
 
                 orderedItems = new List<Color>(this);
                 orderedItems.Sort(sortDelegate);
-                this.ClearItems();
-                this.AddRange(orderedItems);
+                ClearItems();
+                AddRange(orderedItems);
 #endif
             }
         }
@@ -465,7 +465,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler<ColorCollectionEventArgs> handler;
 
-            handler = this.CollectionChanged;
+            handler = CollectionChanged;
 
             handler?.Invoke(this, e);
         }
@@ -478,7 +478,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler<ColorCollectionEventArgs> handler;
 
-            handler = this.ItemInserted;
+            handler = ItemInserted;
 
             handler?.Invoke(this, e);
         }
@@ -491,7 +491,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler<ColorCollectionEventArgs> handler;
 
-            handler = this.ItemRemoved;
+            handler = ItemRemoved;
 
             handler?.Invoke(this, e);
         }
@@ -504,7 +504,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler<ColorCollectionEventArgs> handler;
 
-            handler = this.ItemReplaced;
+            handler = ItemReplaced;
 
             handler?.Invoke(this, e);
         }
@@ -517,7 +517,7 @@ namespace Cyotek.Windows.Forms
         {
             EventHandler<ColorCollectionEventArgs> handler;
 
-            handler = this.ItemsCleared;
+            handler = ItemsCleared;
 
             handler?.Invoke(this, e);
         }
@@ -535,7 +535,7 @@ namespace Cyotek.Windows.Forms
             {
                 _indexedLookup = new Dictionary<int, int>();
 
-                for (int i = 0; i < this.Count; i++)
+                for (int i = 0; i < Count; i++)
                 {
                     Color color;
                     int key;
@@ -561,7 +561,7 @@ namespace Cyotek.Windows.Forms
         /// <returns>A new object that is a copy of this instance.</returns>
         object ICloneable.Clone()
         {
-            return this.Clone();
+            return Clone();
         }
 
         #endregion
@@ -686,7 +686,7 @@ namespace Cyotek.Windows.Forms
         /// <returns><c>true</c> if <paramref name="obj"/> is a <see cref="ColorCollection"/> and has the same values as this <see cref="ColorCollection"/>.</returns>
         public override bool Equals(object obj)
         {
-            return obj is ColorCollection && this.Equals((ColorCollection)obj);
+            return obj is ColorCollection && Equals((ColorCollection)obj);
         }
 
         /// <summary>
@@ -700,11 +700,11 @@ namespace Cyotek.Windows.Forms
         {
             bool result;
 
-            result = other != null && other.Count == this.Count;
+            result = other != null && other.Count == Count;
             if (result)
             {
                 // check colors - by value though, as Color.Cornflowerblue != Color.FromArgb(255, 100, 149, 237)
-                for (int i = 0; i < this.Count; i++)
+                for (int i = 0; i < Count; i++)
                 {
                     Color expected;
                     Color actual;

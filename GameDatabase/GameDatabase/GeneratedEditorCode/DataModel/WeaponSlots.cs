@@ -19,26 +19,26 @@ namespace EditorDatabase.DataModel
         public WeaponSlots(WeaponSlotsSerializable serializable, Database database)
         {
             WeaponSlotSerializable[] slots = serializable.Slots;
-            this.Slots = (slots != null) ? (from item in slots
-                                            select WeaponSlot.Create(item, database)).ToArray<WeaponSlot>() : null;
-            this.DefaultSlotName = serializable.DefaultSlotName;
-            this.DefaultSlotIcon = serializable.DefaultSlotIcon;
+            Slots = (slots != null) ? (from item in slots
+                                       select WeaponSlot.Create(item, database)).ToArray<WeaponSlot>() : null;
+            DefaultSlotName = serializable.DefaultSlotName;
+            DefaultSlotIcon = serializable.DefaultSlotIcon;
         }
 
 
         public void Save(WeaponSlotsSerializable serializable)
         {
-            if (this.Slots == null || this.Slots.Length == 0)
+            if (Slots == null || Slots.Length == 0)
             {
                 serializable.Slots = null;
             }
             else
             {
-                serializable.Slots = (from item in this.Slots
+                serializable.Slots = (from item in Slots
                                       select item.Serialize()).ToArray<WeaponSlotSerializable>();
             }
-            serializable.DefaultSlotName = this.DefaultSlotName;
-            serializable.DefaultSlotIcon = this.DefaultSlotIcon;
+            serializable.DefaultSlotName = DefaultSlotName;
+            serializable.DefaultSlotIcon = DefaultSlotIcon;
         }
 
 

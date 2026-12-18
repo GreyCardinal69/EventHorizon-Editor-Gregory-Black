@@ -22,9 +22,9 @@ namespace EditorDatabase.DataModel
 
         private WeaponSlot(WeaponSlotSerializable serializable, Database database)
         {
-            this.Letter = string.IsNullOrEmpty(serializable.Letter) ? '\0' : serializable.Letter[0];
-            this.Name = serializable.Name;
-            this.Icon = serializable.Icon;
+            Letter = string.IsNullOrEmpty(serializable.Letter) ? '\0' : serializable.Letter[0];
+            Name = serializable.Name;
+            Icon = serializable.Icon;
         }
 
 
@@ -32,9 +32,9 @@ namespace EditorDatabase.DataModel
         {
             return new WeaponSlotSerializable
             {
-                Letter = (this.Letter == '\0') ? string.Empty : this.Letter.ToString(),
-                Name = this.Name,
-                Icon = this.Icon
+                Letter = (Letter == '\0') ? string.Empty : Letter.ToString(),
+                Name = Name,
+                Icon = Icon
             };
         }
 

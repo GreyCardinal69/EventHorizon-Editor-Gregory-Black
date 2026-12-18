@@ -12,12 +12,12 @@ namespace DatabaseMigration.v1
         {
             Console.WriteLine("Database migration: v1.6 -> v1.7");
             Dictionary<int, int> dictionary = new Dictionary<int, int>();
-            for (int i = 0; i < this.Content.DeviceList.Count; i++)
+            for (int i = 0; i < Content.DeviceList.Count; i++)
             {
-                dictionary.Add(this.Content.DeviceList[i].Id, i);
+                dictionary.Add(Content.DeviceList[i].Id, i);
             }
             DatabaseUpgrader.ComponentGroupTags componentGroupTags = new DatabaseUpgrader.ComponentGroupTags();
-            foreach (ComponentSerializable componentSerializable in this.Content.ComponentList)
+            foreach (ComponentSerializable componentSerializable in Content.ComponentList)
             {
                 ComponentRestrictionsSerializable restrictions = componentSerializable.Restrictions;
                 string text = (restrictions != null) ? restrictions.UniqueComponentTag : null;
@@ -44,7 +44,7 @@ namespace DatabaseMigration.v1
                               defaultInterpolatedStringHandler.AppendFormatted( componentSerializable.FileName );
                               throw new DatabaseException( defaultInterpolatedStringHandler.ToStringAndClear() );*/
                     //   }
-                    DeviceSerializable deviceSerializable = this.Content.DeviceList[index];
+                    DeviceSerializable deviceSerializable = Content.DeviceList[index];
                     ComponentRestrictionsSerializable restrictions2 = componentSerializable.Restrictions;
                     int maxComponents2 = (restrictions2 != null) ? restrictions2.MaxComponentAmount : 0;
                     int num = 0;
@@ -87,7 +87,7 @@ namespace DatabaseMigration.v1
                     }
                 }
             }
-            this.Content.ComponentGroupTagList.AddRange(componentGroupTags.Serialize());
+            Content.ComponentGroupTagList.AddRange(componentGroupTags.Serialize());
         }
 
         private class ComponentGroupTags
@@ -96,22 +96,22 @@ namespace DatabaseMigration.v1
             public int Create(string key, int maxComponents)
             {
                 ValueTuple<int, int> valueTuple;
-                if (!this._tags.TryGetValue(key, out valueTuple))
+                if (!_tags.TryGetValue(key, out valueTuple))
                 {
-                    valueTuple = new ValueTuple<int, int>(this._tags.Count + 1, Math.Max(1, maxComponents));
+                    valueTuple = new ValueTuple<int, int>(_tags.Count + 1, Math.Max(1, maxComponents));
                 }
                 else if (valueTuple.Item2 < maxComponents)
                 {
                     valueTuple.Item2 = maxComponents;
                 }
-                this._tags[key] = valueTuple;
+                _tags[key] = valueTuple;
                 return valueTuple.Item1;
             }
 
 
             public IEnumerable<ComponentGroupTagSerializable> Serialize()
             {
-                foreach (KeyValuePair<string, ValueTuple<int, int>> keyValuePair in this._tags)
+                foreach (KeyValuePair<string, ValueTuple<int, int>> keyValuePair in _tags)
                 {
                     ComponentGroupTagSerializable componentGroupTagSerializable = new ComponentGroupTagSerializable();
                     componentGroupTagSerializable.Id = keyValuePair.Value.Item1;

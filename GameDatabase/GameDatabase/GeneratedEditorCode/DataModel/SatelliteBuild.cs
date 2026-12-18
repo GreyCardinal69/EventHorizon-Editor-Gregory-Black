@@ -31,14 +31,14 @@ namespace EditorDatabase.DataModel
                 Id = new ItemId<SatelliteBuild>(serializable.Id, serializable.FileName);
                 Satellite = database.GetSatelliteId(serializable.SatelliteId);
                 if (Satellite.IsNull)
-                    throw new DatabaseException(this.GetType().Name + " (" + serializable.Id + "): Satellite cannot be null");
+                    throw new DatabaseException(GetType().Name + " (" + serializable.Id + "): Satellite cannot be null");
                 NotAvailableInGame = serializable.NotAvailableInGame;
                 DifficultyClass = serializable.DifficultyClass;
                 Components = serializable.Components?.Select(item => InstalledComponent.Create(item, database)).ToArray();
             }
             catch (DatabaseException e)
             {
-                throw new DatabaseException(this.GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
+                throw new DatabaseException(GetType() + ": deserialization failed. " + serializable.FileName + " (" + serializable.Id + ")", e);
             }
             OnDataDeserialized(serializable, database);
         }

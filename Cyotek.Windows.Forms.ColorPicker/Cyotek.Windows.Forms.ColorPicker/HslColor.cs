@@ -175,22 +175,22 @@ namespace Cyotek.Windows.Forms
 
         public Color ToRgbColor()
         {
-            return this.ToRgbColor(this.A);
+            return ToRgbColor(A);
         }
 
         public Color ToRgbColor(int alpha)
         {
             double q;
-            if (this.L < 0.5)
+            if (L < 0.5)
             {
-                q = this.L * (1 + this.S);
+                q = L * (1 + S);
             }
             else
             {
-                q = this.L + this.S - (this.L * this.S);
+                q = L + S - (L * S);
             }
-            double p = (2 * this.L) - q;
-            double hk = this.H / 360;
+            double p = (2 * L) - q;
+            double hk = H / 360;
 
             // r,g,b colors
             double[] tc = new[]
@@ -245,14 +245,14 @@ namespace Cyotek.Windows.Forms
             StringBuilder builder;
 
             builder = new StringBuilder();
-            builder.Append(this.GetType().Name);
+            builder.Append(GetType().Name);
             builder.Append(" [");
             builder.Append("H=");
-            builder.Append(this.H);
+            builder.Append(H);
             builder.Append(", S=");
-            builder.Append(this.S);
+            builder.Append(S);
             builder.Append(", L=");
-            builder.Append(this.L);
+            builder.Append(L);
             builder.Append("]");
 
             return builder.ToString();

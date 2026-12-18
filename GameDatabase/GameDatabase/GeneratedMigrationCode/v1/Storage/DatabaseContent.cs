@@ -302,7 +302,7 @@ namespace DatabaseMigration.v1.Storage
 
         public void Export(IContentLoader contentLoader)
         {
-            foreach (ComponentGroupTagSerializable item in this.ComponentGroupTagList)
+            foreach (ComponentGroupTagSerializable item in ComponentGroupTagList)
                 contentLoader.LoadJson(item.FileName, _serializer.ToJson(item));
             foreach (ComponentStatUpgradeSerializable item in ComponentStatUpgradeList)
                 contentLoader.LoadJson(item.FileName, _serializer.ToJson(item));
